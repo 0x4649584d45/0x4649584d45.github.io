@@ -1,0 +1,2 @@
+Source: https://github.com/0x4649584d45/airfreight-outlook
+Source data notices: https://github.com/0x4649584d45/airfreight-outlook/blob/main/NOTICES.md

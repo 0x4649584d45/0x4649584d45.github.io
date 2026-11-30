@@ -1,0 +1,3 @@
+Source: https://github.com/0x4649584d45/retail-agent-lab
+Recorded simulated orders and distribution details: https://github.com/0x4649584d45/retail-agent-lab/blob/main/DISTRIBUTION.md
+Upstream tau2-bench materials: see upstream-license.txt.
