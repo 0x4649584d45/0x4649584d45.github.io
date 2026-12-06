@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI Research Notebook · Ningan Jiang</title>
+  <meta name="description" content="Six working papers on finite geometry, graph spectra, learning, reasoning and economic theory, with manuscripts and reproducible checks.">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to research</a>
+<div class="wrap">
+  <header>
+    <a class="brand" href="../">Ningan Jiang</a>
+    <nav aria-label="Portfolio"><a href="../#work">Work</a><a href="./" aria-current="page">Research</a><a href="../#background">Background</a><a href="https://github.com/0x4649584d45">GitHub ↗</a></nav>
+  </header>
+  <main id="main">
+    <section class="notebook-intro" aria-labelledby="notebook-title">
+      <h1 id="notebook-title">AI Research Notebook</h1>
+      <p class="lead">How much of a research project can AI carry out independently? I started this notebook to explore that question. The first collection follows six problems from conjecture to a proof, counterexample or computation that a reader can check.</p>
+      <p class="byline">I chose the research directions and asked for reproducible results. AI assistants developed the arguments, wrote the programs and manuscripts, and checked the work in separate runs. These are working papers; none has been submitted to or reviewed by a journal.</p>
+      <a href="https://github.com/0x4649584d45/ai-research-notebook">Browse the research repository ↗</a>
+    </section>
+    <div class="notebook-layout">
+      <aside aria-label="Notebook index">
+        <nav class="contents" aria-label="Research topics"><span class="contents-title">In this notebook</span>
+          <a href="#mathematics">Mathematics</a><a href="#ai-theory">AI &amp; learning theory</a><a href="#economics">Economics &amp; allocation</a>
+        </nav>
+      </aside>
+      <div class="collections">
+        <section class="collection" id="mathematics" aria-labelledby="mathematics-title">
+          <h2 id="mathematics-title">Mathematics</h2>
+          <article id="math-cap" aria-labelledby="math-cap-title">
+            <p class="field">Finite geometry</p>
+            <h3 id="math-cap-title">A 41-parabola construction and its limit</h3>
+            <p>Start with curves of the form <i>y</i> = <i>cx</i><sup>2</sup> and remove their common origin. How many can be combined without three points on the same line over the field of three elements? In extension degree ten, a published construction used 40 curves. This paper gives 41 and rules out 42 in that family. In degree eight the maximum is 20.</p>
+            <div class="paper-links"><a href="https://github.com/0x4649584d45/ai-research-notebook/blob/main/papers/math-cap/manuscript.pdf" aria-label="A 41-parabola construction and its limit: manuscript PDF">Manuscript <small>PDF</small></a><a href="https://github.com/0x4649584d45/ai-research-notebook/tree/main/papers/math-cap" aria-label="A 41-parabola construction and its limit: project and reproduction files">Project &amp; code ↗</a></div>
+          </article>
+          <article id="math-spectral" aria-labelledby="math-spectral-title">
+            <p class="field">Spectral graph theory</p>
+            <h3 id="math-spectral-title">The two lowest graph energies</h3>
+            <p>Discard the largest and the two smallest adjacency eigenvalues of a graph, then sum the squares of the rest. Among graphs of rank at least six, only two graph shapes, up to isolated vertices, have energy at most 0.81. They attain the two smallest values. Independent integer calculations check the classification.</p>
+            <div class="paper-links"><a href="https://github.com/0x4649584d45/ai-research-notebook/blob/main/papers/math-spectral/manuscript.pdf" aria-label="The two lowest graph energies: manuscript PDF">Manuscript <small>PDF</small></a><a href="https://github.com/0x4649584d45/ai-research-notebook/tree/main/papers/math-spectral" aria-label="The two lowest graph energies: project and reproduction files">Project &amp; code ↗</a></div>
+          </article>
+        </section>
+        <section class="collection" id="ai-theory" aria-labelledby="ai-theory-title">
+          <h2 id="ai-theory-title">AI &amp; learning theory</h2>
+          <article id="ai-abstention" aria-labelledby="ai-abstention-title">
+            <p class="field">Online learning</p>
+            <h3 id="ai-abstention-title">Learning when a skipped label stays hidden</h3>
+            <p>An online classifier can abstain, but then it never sees the true label. If the clean examples arrive in uniformly random order and injected examples are fixed in advance, the paper bounds clean abstentions at every point up to a fixed horizon. For one-dimensional thresholds, each update takes logarithmic time.</p>
+            <div class="paper-links"><a href="https://github.com/0x4649584d45/ai-research-notebook/blob/main/papers/ai-abstention/manuscript.pdf" aria-label="Learning when a skipped label stays hidden: manuscript PDF">Manuscript <small>PDF</small></a><a href="https://github.com/0x4649584d45/ai-research-notebook/tree/main/papers/ai-abstention" aria-label="Learning when a skipped label stays hidden: project and reproduction files">Project &amp; code ↗</a></div>
+          </article>
+          <article id="ai-prefix" aria-labelledby="ai-prefix-title">
+            <p class="field">Test-time reasoning</p>
+            <h3 id="ai-prefix-title">When to restart a reasoning prefix</h3>
+            <p>A verifier returns the first candidate it accepts, including an incorrect one. Is it better to branch from the same prefix or to start again? Two models can agree on every outcome of two trials yet give opposite rankings for three independent prefixes versus three continuations from one prefix. The paper also gives sharp bounds for any fixed ordering of the attempts.</p>
+            <div class="paper-links"><a href="https://github.com/0x4649584d45/ai-research-notebook/blob/main/papers/ai-prefix/manuscript.pdf" aria-label="When to restart a reasoning prefix: manuscript PDF">Manuscript <small>PDF</small></a><a href="https://github.com/0x4649584d45/ai-research-notebook/tree/main/papers/ai-prefix" aria-label="When to restart a reasoning prefix: project and reproduction files">Project &amp; code ↗</a></div>
+          </article>
+        </section>
+        <section class="collection" id="economics" aria-labelledby="economics-title">
+          <h2 id="economics-title">Economics &amp; allocation</h2>
+          <article id="econ-trade" aria-labelledby="econ-trade-title">
+            <p class="field">Mechanism design</p>
+            <h3 id="econ-trade-title">How the choice of proposer changes trade gains</h3>
+            <p>A coin selects the buyer or seller to make an offer. When their independent values and costs each have at most two possible levels, a fair coin guarantees two thirds of the gains from efficient trade. If the seller proposes with probability two thirds, the guarantee falls to about 64.51%. The paper determines the curve for every bias.</p>
+            <div class="paper-links"><a href="https://github.com/0x4649584d45/ai-research-notebook/blob/main/papers/econ-trade/manuscript.pdf" aria-label="How the choice of proposer changes trade gains: manuscript PDF">Manuscript <small>PDF</small></a><a href="https://github.com/0x4649584d45/ai-research-notebook/tree/main/papers/econ-trade" aria-label="How the choice of proposer changes trade gains: project and reproduction files">Project &amp; code ↗</a></div>
+          </article>
+          <article id="econ-fair" aria-labelledby="econ-fair-title">
+            <p class="field">Fair division</p>
+            <h3 id="econ-fair-title">Sharing goods that cannot go together</h3>
+            <p>Three people value a set of goods differently. Each good conflicts with at most two others. Through nine goods, there is always a way to assign everything so that removing one good from an envied bundle eliminates the envy. The verifier covers all nonnegative additive valuations; a separate program constructs an allocation.</p>
+            <div class="paper-links"><a href="https://github.com/0x4649584d45/ai-research-notebook/blob/main/papers/econ-fair/manuscript.pdf" aria-label="Sharing goods that cannot go together: manuscript PDF">Manuscript <small>PDF</small></a><a href="https://github.com/0x4649584d45/ai-research-notebook/tree/main/papers/econ-fair" aria-label="Sharing goods that cannot go together: project and reproduction files">Project &amp; code ↗</a></div>
+          </article>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer><p class="origin"><strong>An earlier reproduction.</strong> Before the six working papers, the project replayed a <a href="https://github.com/google-deepmind/funsearch/tree/cc53f274237d7ab05c19df939edbc1f9616a7c19/cap_set">published FunSearch rule</a>. It regenerated the same 512 points from 6,561 candidates and checked all point pairs. That test reproduced the construction from the released rule; the rule itself came from the original study.</p><a href="../">← Back to portfolio</a></footer>
+</div>
+</body>
+</html>
