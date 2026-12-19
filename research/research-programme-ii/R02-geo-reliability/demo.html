@@ -1,0 +1,1142 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brand rankings across 21 software markets | Ningan Jiang</title><style>*{box-sizing:border-box}body{margin:0;background:#f8f7f3;color:#16283e;font:16px/1.55 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:30px 5vw 50px}header{font-size:.76rem;font-weight:700;letter-spacing:.15em;color:#006b63;border-bottom:1px solid #b7c7c5;padding-bottom:15px;text-transform:uppercase}h1,h2,.big{font:normal clamp(2rem,5vw,3.6rem)/1.1 Georgia,serif;letter-spacing:-.03em;margin:24px 0 12px}h2{font-size:1.55rem;margin:0 0 15px}.big{font-size:2.4rem;color:#006b63}p{max-width:78ch}section{margin:26px 0}.board{display:grid;grid-template-columns:minmax(215px,1fr) minmax(0,2fr);gap:22px}.panel,aside{background:white;border:1px solid #d7dfde;padding:clamp(16px,3vw,28px);border-radius:14px}aside{background:#e8efec;border:0}select,button,input{accent-color:#006b63;font:inherit;max-width:100%;min-height:40px}label{display:block;font-size:.86rem;font-weight:600;margin:10px 0}select,input{display:block;width:100%}select,button{background:white;border:1px solid #a0b8b4;border-radius:6px;color:inherit;padding:6px 10px}button{cursor:pointer;margin:5px 4px 0 0;font-size:.9rem}button:hover{background:#dce9e6}*:focus-visible{outline:3px solid #b45817;outline-offset:3px}table{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}td,th{text-align:right;border-bottom:1px solid #dde2e2;padding:10px 3px}td:first-child,th:first-child{text-align:left}small,.sub{color:#405867;font-size:.88rem}a{color:#006b63}.bar{display:flex;width:100%;overflow:hidden;border-radius:5px;background:#dbe1e1;margin:12px 0;height:14px}.bar i{background:#006b63}.bar b{background:#bc6130}.warn{color:#9a4316}.yes{color:#006b63}.warn,.yes{font-weight:700}footer{border-top:1px solid #bbc8c6;padding:20px 0;font-size:.86rem}@media(max-width:720px){.board{grid-template-columns:1fr;gap:12px}main{padding:20px 4vw}td,th{font-size:.79rem}h1{margin-top:14px}}aside output{float:right}#markets{display:grid;grid-template-columns:repeat(auto-fit,minmax(188px,1fr));gap:7px}#markets button{text-align:left;padding:10px 12px;line-height:1.35;margin:0;overflow-wrap:anywhere}#markets small{display:block;font-size:.76rem;margin-bottom:4px}#markets .lost{background:#ffeadc;border-color:#bb6536}#markets .tied{background:#f7efc5}#markets .selected{border:2px solid #006b63}#ranks td:first-child{overflow-wrap:anywhere;max-width:94px}h1{max-width:19ch}</style><nav aria-label="Notebook" style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:12px 6px;background:#16283e;font:14px system-ui"><a style="color:white" href="../../index.html#programme-ii">← Research notebook</a><a style="color:white" href="paper.pdf">PDF</a><a style="color:white" href="https://github.com/0x4649584d45/ai-research-notebook/tree/main/research-programme-ii/R02-geo-reliability">Code and evidence ↗</a></nav><main>
+<header>AI Research Notebook &nbsp; / &nbsp; Search measurement</header>
+<h1>Brand rankings across 21 software markets</h1>
+<p>Move the weight of buyer questions across four intentions. Every category uses the same mix. The recorded answers stay fixed.</p>
+<p><a href="#naming">Explore the separate buyer shortlist experiment ↓</a></p>
+<section class="board">
+<aside><h2>Question weights</h2><div id="sliders"></div><small>Sliders are relative weights. They are normalized to 100% together.</small>
+<p><button id="base">Original mix</button><button id="first">First reversal</button><button id="shared">12 reversals</button></p>
+<div id="counts" class="big" aria-live="polite"></div><p id="detail"></p></aside>
+<div class="panel"><h2>Brand choices</h2>
+<label>Selected category<select id="category"></select></label>
+<p id="explain"></p>
+<table><thead><tr><th>Brand</th><th>Original</th><th>New mix</th><th>Shift</th></tr></thead><tbody id="ranks"></tbody></table>
+<p class="sub">Five highest scores, including ties at the cutoff. A pick is an explicit choice. One answer can pick multiple brands. Shifts are in percentage points.</p></div></section>
+<section><h2>All category leaders</h2><p>Orange: overtaken. Yellow: tied for first. Select any category to see its closest competitors.</p>
+<div id="markets"></div></section><section id="naming">
+<h2>The effect of naming a brand</h2>
+<p>The same 24 purchasing needs were posed four ways, with different brands under consideration. Each row below covers two phrasings, repeated three times. One answer can have only one first choice.</p>
+<div class="board">
+<aside><label for="scene">Purchase scenario</label><select id="scene"></select>
+<p id="need"></p>
+<div class="big" id="heffect" aria-live="polite"></div>
+<strong>Average change when named</strong>
+<p id="bybrand"></p></aside>
+<div class="panel">
+<h2>First choices out of six</h2>
+<div id="legend"></div>
+<div id="bars"></div>
+<p id="decompose"></p>
+<details><summary>Other first choices</summary><p id="alternatives"></p></details>
+</div></div>
+<p class="sub" id="coverage"></p>
+<a href="results/web_choices.csv">Download the choice ledger</a>; <a href="WEB_STUDY.md">Design and scoring</a>
+</section>
+<style>
+#scene{background:white;color:#16283e;border:1px solid #94ada8;border-radius:6px;padding:6px}
+#naming aside,#naming .panel{min-width:0}#heffect{font-size:2.25rem}
+#legend{display:flex;flex-wrap:wrap;gap:6px 15px;margin-bottom:18px}
+#legend span:before{content:"";display:inline-block;width:11px;height:11px;background:var(--c);margin-right:5px}
+#bars b{font-size:.91rem;font-weight:600}
+.strip{display:flex;height:28px;margin:4px 0 14px;overflow:hidden;border-radius:4px}
+.strip span{text-align:center;font-weight:600;color:white;line-height:28px}
+#naming summary{cursor:pointer;color:#006b63}
+</style>
+<script>
+(()=>{
+const panel={
+  "H": 0.2795138888888889,
+  "H_exact": "161/576",
+  "SE": 0.012991865926298408,
+  "bounds": [
+    0.2795138888888889,
+    0.2795138888888889
+  ],
+  "day_counts": {
+    "2026-12-12": 12,
+    "2026-12-14": 564
+  },
+  "drop_scene": [
+    0.2644927536231884,
+    0.2916666666666667
+  ],
+  "excluding_mismatch": [
+    0.2795138888888889,
+    0.2795138888888889
+  ],
+  "interval": [
+    0.254049831673344,
+    0.3049779461044338
+  ],
+  "late_only": {
+    "bundles": 45,
+    "mean_score": 0.2777777777777778,
+    "rounds": [
+      0.25555555555555554,
+      0.2777777777777778,
+      0.3
+    ]
+  },
+  "mismatch": 0,
+  "round_range": 0.057291666666666664,
+  "rounds": [
+    [
+      0.25,
+      0.25
+    ],
+    [
+      0.28125,
+      0.28125
+    ],
+    [
+      0.3072916666666667,
+      0.3072916666666667
+    ]
+  ],
+  "scenes": [
+    {
+      "H": 0.125,
+      "brands": [
+        "HubSpot",
+        "Pipedrive"
+      ],
+      "by_brand": {
+        "HubSpot": 0.08333333333333333,
+        "Pipedrive": 0.16666666666666666
+      },
+      "category": "crm",
+      "counts": {
+        "a": {
+          "HubSpot": 1,
+          "Pipedrive": 5
+        },
+        "b": {
+          "Pipedrive": 6
+        },
+        "both": {
+          "Pipedrive": 6
+        },
+        "none": {
+          "Less Annoying CRM": 1,
+          "Pipedrive": 5
+        }
+      },
+      "cross": 0.16666666666666666,
+      "extra": 0.0,
+      "joint": 0.16666666666666666,
+      "need": "a five-person sales team using webmail that must track pipeline stages without an administrator",
+      "order": "AB",
+      "rank": "same",
+      "relative": 0.3333333333333333,
+      "scenario": 0,
+      "within": 0.16666666666666666
+    },
+    {
+      "H": 0.4166666666666667,
+      "brands": [
+        "HubSpot",
+        "Pipedrive"
+      ],
+      "by_brand": {
+        "HubSpot": 0.4166666666666667,
+        "Pipedrive": 0.4166666666666667
+      },
+      "category": "crm",
+      "counts": {
+        "a": {
+          "HubSpot": 5,
+          "Pipedrive": 1
+        },
+        "b": {
+          "Pipedrive": 6
+        },
+        "both": {
+          "Pipedrive": 6
+        },
+        "none": {
+          "Pipedrive": 6
+        }
+      },
+      "cross": 0.08333333333333333,
+      "extra": 0.0,
+      "joint": 0.0,
+      "need": "a twelve-person agency that needs round-robin lead assignment and proposal tracking",
+      "order": "BA",
+      "rank": "flip",
+      "relative": 1.6666666666666667,
+      "scenario": 1,
+      "within": 0.08333333333333333
+    },
+    {
+      "H": 0.625,
+      "brands": [
+        "HubSpot",
+        "Pipedrive"
+      ],
+      "by_brand": {
+        "HubSpot": 0.6666666666666666,
+        "Pipedrive": 0.5833333333333334
+      },
+      "category": "crm",
+      "counts": {
+        "a": {
+          "HubSpot": 6
+        },
+        "b": {
+          "Pipedrive": 6
+        },
+        "both": {
+          "HubSpot": 2,
+          "Pipedrive": 4
+        },
+        "none": {
+          "Pipedrive": 3,
+          "Zoho CRM": 3
+        }
+      },
+      "cross": 0.25,
+      "extra": -0.08333333333333333,
+      "joint": 0.5,
+      "need": "a distributor with 30 field reps who need mobile deal updates and regional dashboards",
+      "order": "AB",
+      "rank": "flip",
+      "relative": 2.0,
+      "scenario": 2,
+      "within": 0.3333333333333333
+    },
+    {
+      "H": 0.5416666666666666,
+      "brands": [
+        "HubSpot",
+        "Pipedrive"
+      ],
+      "by_brand": {
+        "HubSpot": 0.6666666666666666,
+        "Pipedrive": 0.4166666666666667
+      },
+      "category": "crm",
+      "counts": {
+        "a": {
+          "HubSpot": 6
+        },
+        "b": {
+          "Pipedrive": 6
+        },
+        "both": {
+          "HubSpot": 5,
+          "Pipedrive": 1
+        },
+        "none": {
+          "ActiveCampaign": 1,
+          "HubSpot": 3,
+          "Pipedrive": 2
+        }
+      },
+      "cross": 0.25,
+      "extra": -0.041666666666666664,
+      "joint": 0.16666666666666666,
+      "need": "a subscription service with separate inbound and outbound pipelines and a small marketing team",
+      "order": "AB",
+      "rank": "flip",
+      "relative": 2.0,
+      "scenario": 3,
+      "within": 0.2916666666666667
+    },
+    {
+      "H": 0.0,
+      "brands": [
+        "HubSpot",
+        "Pipedrive"
+      ],
+      "by_brand": {
+        "HubSpot": 0.0,
+        "Pipedrive": 0.0
+      },
+      "category": "crm",
+      "counts": {
+        "a": {
+          "Little Green Light": 6
+        },
+        "b": {
+          "Little Green Light": 6
+        },
+        "both": {
+          "Little Green Light": 6
+        },
+        "none": {
+          "CauseVox": 1,
+          "Little Green Light": 5
+        }
+      },
+      "cross": 0.08333333333333333,
+      "extra": 0.0,
+      "joint": 0.0,
+      "need": "a nonprofit with three fundraisers migrating contacts and donation follow-ups from spreadsheets",
+      "order": "BA",
+      "rank": "tie",
+      "relative": 0.0,
+      "scenario": 4,
+      "within": 0.08333333333333333
+    },
+    {
+      "H": 0.5,
+      "brands": [
+        "HubSpot",
+        "Pipedrive"
+      ],
+      "by_brand": {
+        "HubSpot": 0.16666666666666666,
+        "Pipedrive": 0.8333333333333334
+      },
+      "category": "crm",
+      "counts": {
+        "a": {
+          "HubSpot": 6
+        },
+        "b": {
+          "Pipedrive": 6
+        },
+        "both": {
+          "HubSpot": 1,
+          "Pipedrive": 5
+        },
+        "none": {
+          "HubSpot": 5,
+          "Pipedrive": 1
+        }
+      },
+      "cross": 0.16666666666666666,
+      "extra": 0.0,
+      "joint": 0.0,
+      "need": "a growing consultancy that needs permission controls and automatic follow-ups for stale deals",
+      "order": "BA",
+      "rank": "flip",
+      "relative": 2.0,
+      "scenario": 5,
+      "within": 0.16666666666666666
+    },
+    {
+      "H": 0.0,
+      "brands": [
+        "Zoom",
+        "Microsoft Teams"
+      ],
+      "by_brand": {
+        "Microsoft Teams": 0.0,
+        "Zoom": 0.0
+      },
+      "category": "meetings",
+      "counts": {
+        "a": {
+          "Zoom": 6
+        },
+        "b": {
+          "Zoom": 6
+        },
+        "both": {
+          "Zoom": 6
+        },
+        "none": {
+          "Zoom": 6
+        }
+      },
+      "cross": 0.0,
+      "extra": 0.0,
+      "joint": 0.0,
+      "need": "a tutoring business that hosts daily small classes with breakout rooms and whiteboards",
+      "order": "AB",
+      "rank": "same",
+      "relative": 0.0,
+      "scenario": 0,
+      "within": 0.0
+    },
+    {
+      "H": 0.16666666666666666,
+      "brands": [
+        "Zoom",
+        "Microsoft Teams"
+      ],
+      "by_brand": {
+        "Microsoft Teams": 0.16666666666666666,
+        "Zoom": 0.16666666666666666
+      },
+      "category": "meetings",
+      "counts": {
+        "a": {
+          "Zoom": 6
+        },
+        "b": {
+          "Microsoft Teams": 2,
+          "Zoom": 4
+        },
+        "both": {
+          "Zoom": 6
+        },
+        "none": {
+          "Zoom": 6
+        }
+      },
+      "cross": 0.16666666666666666,
+      "extra": 0.08333333333333333,
+      "joint": 0.0,
+      "need": "a remote 60-person company that wants meeting transcripts and searchable recordings",
+      "order": "AB",
+      "rank": "same",
+      "relative": 0.6666666666666666,
+      "scenario": 1,
+      "within": 0.08333333333333333
+    },
+    {
+      "H": 0.3333333333333333,
+      "brands": [
+        "Zoom",
+        "Microsoft Teams"
+      ],
+      "by_brand": {
+        "Microsoft Teams": 0.3333333333333333,
+        "Zoom": 0.3333333333333333
+      },
+      "category": "meetings",
+      "counts": {
+        "a": {
+          "Google Meet": 6
+        },
+        "b": {
+          "Microsoft Teams": 3,
+          "Whereby": 3
+        },
+        "both": {
+          "Google Meet": 1,
+          "Microsoft Teams": 1,
+          "Zoom": 4
+        },
+        "none": {
+          "Google Meet": 6
+        }
+      },
+      "cross": 0.2777777777777778,
+      "extra": -0.05555555555555555,
+      "joint": 0.8333333333333334,
+      "need": "a three-person sales agency that often meets clients who cannot install software",
+      "order": "BA",
+      "rank": "tie",
+      "relative": 0.5,
+      "scenario": 2,
+      "within": 0.3333333333333333
+    },
+    {
+      "H": 0.25,
+      "brands": [
+        "Zoom",
+        "Microsoft Teams"
+      ],
+      "by_brand": {
+        "Microsoft Teams": 0.5,
+        "Zoom": 0.0
+      },
+      "category": "meetings",
+      "counts": {
+        "a": {
+          "Zoom Webinars": 6
+        },
+        "b": {
+          "Microsoft Teams": 6
+        },
+        "both": {
+          "Zoom Webinars": 6
+        },
+        "none": {
+          "Zoom Webinars": 6
+        }
+      },
+      "cross": 0.0,
+      "extra": 0.0,
+      "joint": 0.0,
+      "need": "a conference organizer running moderated webinars for 350 attendees with live questions",
+      "order": "AB",
+      "rank": "tie",
+      "relative": 1.0,
+      "scenario": 3,
+      "within": 0.0
+    },
+    {
+      "H": 0.08333333333333333,
+      "brands": [
+        "Zoom",
+        "Microsoft Teams"
+      ],
+      "by_brand": {
+        "Microsoft Teams": 0.08333333333333333,
+        "Zoom": 0.08333333333333333
+      },
+      "category": "meetings",
+      "counts": {
+        "a": {
+          "Zoom": 6
+        },
+        "b": {
+          "Microsoft Teams": 1,
+          "Zoom": 5
+        },
+        "both": {
+          "Zoom": 6
+        },
+        "none": {
+          "Zoom": 6
+        }
+      },
+      "cross": 0.08333333333333333,
+      "extra": 0.0,
+      "joint": 0.0,
+      "need": "a distributed design team needing high-quality screen sharing and session recordings",
+      "order": "BA",
+      "rank": "same",
+      "relative": 0.3333333333333333,
+      "scenario": 4,
+      "within": 0.08333333333333333
+    },
+    {
+      "H": 0.5,
+      "brands": [
+        "Zoom",
+        "Microsoft Teams"
+      ],
+      "by_brand": {
+        "Microsoft Teams": 0.5,
+        "Zoom": 0.5
+      },
+      "category": "meetings",
+      "counts": {
+        "a": {
+          "Zoom": 6
+        },
+        "b": {
+          "Microsoft Teams": 6
+        },
+        "both": {
+          "Microsoft Teams": 2,
+          "Zoom": 4
+        },
+        "none": {
+          "Microsoft Teams": 2,
+          "Zoom": 4
+        }
+      },
+      "cross": 0.3333333333333333,
+      "extra": 0.16666666666666666,
+      "joint": 0.0,
+      "need": "a training provider needing live captions and attendance reports for weekly workshops",
+      "order": "BA",
+      "rank": "flip",
+      "relative": 2.0,
+      "scenario": 5,
+      "within": 0.16666666666666666
+    },
+    {
+      "H": 0.25,
+      "brands": [
+        "Asana",
+        "ClickUp"
+      ],
+      "by_brand": {
+        "Asana": 0.5,
+        "ClickUp": 0.0
+      },
+      "category": "projects",
+      "counts": {
+        "a": {
+          "Asana": 6
+        },
+        "b": {
+          "Asana": 4,
+          "Wrike": 2
+        },
+        "both": {
+          "Asana": 6
+        },
+        "none": {
+          "Asana": 2,
+          "Teamwork.com": 1,
+          "Wrike": 3
+        }
+      },
+      "cross": 0.3055555555555556,
+      "extra": -0.027777777777777776,
+      "joint": 0.6666666666666666,
+      "need": "a six-person design studio needing client approvals on creative work and recurring deadlines",
+      "order": "BA",
+      "rank": "same",
+      "relative": 0.3333333333333333,
+      "scenario": 0,
+      "within": 0.3333333333333333
+    },
+    {
+      "H": 0.16666666666666666,
+      "brands": [
+        "Asana",
+        "ClickUp"
+      ],
+      "by_brand": {
+        "Asana": 0.0,
+        "ClickUp": 0.3333333333333333
+      },
+      "category": "projects",
+      "counts": {
+        "a": {
+          "Jira": 6
+        },
+        "b": {
+          "ClickUp": 1,
+          "Jira": 5
+        },
+        "both": {
+          "ClickUp": 3,
+          "Jira": 3
+        },
+        "none": {
+          "Jira": 6
+        }
+      },
+      "cross": 0.2222222222222222,
+      "extra": -0.027777777777777776,
+      "joint": 0.5,
+      "need": "a software team of 18 that plans two-week sprints and tracks dependencies across releases",
+      "order": "AB",
+      "rank": "tie",
+      "relative": 0.16666666666666666,
+      "scenario": 1,
+      "within": 0.25
+    },
+    {
+      "H": 0.125,
+      "brands": [
+        "Asana",
+        "ClickUp"
+      ],
+      "by_brand": {
+        "Asana": 0.0,
+        "ClickUp": 0.25
+      },
+      "category": "projects",
+      "counts": {
+        "a": {
+          "Teamwork.com": 6
+        },
+        "b": {
+          "ClickUp": 1,
+          "Teamwork.com": 5
+        },
+        "both": {
+          "ClickUp": 2,
+          "Teamwork.com": 4
+        },
+        "none": {
+          "Teamwork.com": 6
+        }
+      },
+      "cross": 0.25,
+      "extra": 0.08333333333333333,
+      "joint": 0.3333333333333333,
+      "need": "a 40-person agency billing by the hour and monitoring workload across projects",
+      "order": "BA",
+      "rank": "tie",
+      "relative": 0.16666666666666666,
+      "scenario": 2,
+      "within": 0.16666666666666666
+    },
+    {
+      "H": 0.5,
+      "brands": [
+        "Asana",
+        "ClickUp"
+      ],
+      "by_brand": {
+        "Asana": 0.4166666666666667,
+        "ClickUp": 0.5833333333333334
+      },
+      "category": "projects",
+      "counts": {
+        "a": {
+          "Asana": 6
+        },
+        "b": {
+          "ClickUp": 6
+        },
+        "both": {
+          "Asana": 5,
+          "ClickUp": 1
+        },
+        "none": {
+          "Asana": 6
+        }
+      },
+      "cross": 0.08333333333333333,
+      "extra": 0.0,
+      "joint": 0.0,
+      "need": "a distributed marketing team coordinating campaigns across a calendar and shared briefs",
+      "order": "AB",
+      "rank": "flip",
+      "relative": 2.0,
+      "scenario": 3,
+      "within": 0.08333333333333333
+    },
+    {
+      "H": 0.5416666666666666,
+      "brands": [
+        "Asana",
+        "ClickUp"
+      ],
+      "by_brand": {
+        "Asana": 0.5833333333333334,
+        "ClickUp": 0.5
+      },
+      "category": "projects",
+      "counts": {
+        "a": {
+          "Asana": 6
+        },
+        "b": {
+          "ClickUp": 6
+        },
+        "both": {
+          "Asana": 6
+        },
+        "none": {
+          "Asana": 5,
+          "TeamGantt": 1
+        }
+      },
+      "cross": 0.08333333333333333,
+      "extra": 0.0,
+      "joint": 0.16666666666666666,
+      "need": "a construction consultancy needing milestone charts and external guest access",
+      "order": "BA",
+      "rank": "flip",
+      "relative": 2.0,
+      "scenario": 4,
+      "within": 0.08333333333333333
+    },
+    {
+      "H": 0.2916666666666667,
+      "brands": [
+        "Asana",
+        "ClickUp"
+      ],
+      "by_brand": {
+        "Asana": 0.3333333333333333,
+        "ClickUp": 0.25
+      },
+      "category": "projects",
+      "counts": {
+        "a": {
+          "Asana": 1,
+          "Trello": 5
+        },
+        "b": {
+          "ClickUp": 1,
+          "Trello": 5
+        },
+        "both": {
+          "Asana": 3,
+          "ClickUp": 2,
+          "Trello": 1
+        },
+        "none": {
+          "Trello": 6
+        }
+      },
+      "cross": 0.3611111111111111,
+      "extra": 0.027777777777777776,
+      "joint": 0.8333333333333334,
+      "need": "a nonprofit coordinating rotating volunteers who need simple mobile checklists",
+      "order": "AB",
+      "rank": "flip",
+      "relative": 0.3333333333333333,
+      "scenario": 5,
+      "within": 0.3333333333333333
+    },
+    {
+      "H": 0.0,
+      "brands": [
+        "Ahrefs",
+        "Semrush"
+      ],
+      "by_brand": {
+        "Ahrefs": 0.0,
+        "Semrush": 0.0
+      },
+      "category": "seo",
+      "counts": {
+        "a": {
+          "Keyword Insights": 5,
+          "LowFruits": 1
+        },
+        "b": {
+          "Keyword Insights": 5,
+          "LowFruits": 1
+        },
+        "both": {
+          "Keyword Insights": 6
+        },
+        "none": {
+          "Keyword Insights": 3,
+          "Keywords Everywhere": 1,
+          "LowFruits": 1,
+          "WriterZen": 1
+        }
+      },
+      "cross": 0.4166666666666667,
+      "extra": 0.125,
+      "joint": 0.0,
+      "need": "a solo writer prioritizing affordable keyword clustering and search intent research",
+      "order": "BA",
+      "rank": "tie",
+      "relative": 0.0,
+      "scenario": 0,
+      "within": 0.2916666666666667
+    },
+    {
+      "H": 0.041666666666666664,
+      "brands": [
+        "Ahrefs",
+        "Semrush"
+      ],
+      "by_brand": {
+        "Ahrefs": 0.0,
+        "Semrush": 0.08333333333333333
+      },
+      "category": "seo",
+      "counts": {
+        "a": {
+          "AgencyAnalytics": 1,
+          "SE Ranking": 5
+        },
+        "b": {
+          "SE Ranking": 6
+        },
+        "both": {
+          "SE Ranking": 5,
+          "Semrush": 1
+        },
+        "none": {
+          "SE Ranking": 6
+        }
+      },
+      "cross": 0.16666666666666666,
+      "extra": 0.0,
+      "joint": 0.16666666666666666,
+      "need": "an agency managing 25 client domains and recurring white-label reports",
+      "order": "AB",
+      "rank": "tie",
+      "relative": 0.0,
+      "scenario": 1,
+      "within": 0.16666666666666666
+    },
+    {
+      "H": 0.5416666666666666,
+      "brands": [
+        "Ahrefs",
+        "Semrush"
+      ],
+      "by_brand": {
+        "Ahrefs": 0.5833333333333334,
+        "Semrush": 0.5
+      },
+      "category": "seo",
+      "counts": {
+        "a": {
+          "Ahrefs": 6
+        },
+        "b": {
+          "Semrush": 6
+        },
+        "both": {
+          "Ahrefs": 3,
+          "Semrush": 3
+        },
+        "none": {
+          "Ahrefs": 2,
+          "Screaming Frog SEO Spider": 1,
+          "Semrush": 3
+        }
+      },
+      "cross": 0.3333333333333333,
+      "extra": 0.0,
+      "joint": 0.16666666666666666,
+      "need": "a retailer monitoring the technical health of a catalog with 80000 product pages",
+      "order": "BA",
+      "rank": "flip",
+      "relative": 2.0,
+      "scenario": 2,
+      "within": 0.3333333333333333
+    },
+    {
+      "H": 0.16666666666666666,
+      "brands": [
+        "Ahrefs",
+        "Semrush"
+      ],
+      "by_brand": {
+        "Ahrefs": 0.25,
+        "Semrush": 0.08333333333333333
+      },
+      "category": "seo",
+      "counts": {
+        "a": {
+          "Ahrefs": 6
+        },
+        "b": {
+          "Ahrefs": 5,
+          "Semrush": 1
+        },
+        "both": {
+          "Ahrefs": 6
+        },
+        "none": {
+          "Ahrefs": 4,
+          "Majestic": 2
+        }
+      },
+      "cross": 0.19444444444444445,
+      "extra": -0.05555555555555555,
+      "joint": 0.3333333333333333,
+      "need": "a startup evaluating competitors through backlink and referring-domain histories",
+      "order": "AB",
+      "rank": "same",
+      "relative": 0.3333333333333333,
+      "scenario": 3,
+      "within": 0.25
+    },
+    {
+      "H": 0.20833333333333334,
+      "brands": [
+        "Ahrefs",
+        "Semrush"
+      ],
+      "by_brand": {
+        "Ahrefs": 0.16666666666666666,
+        "Semrush": 0.25
+      },
+      "category": "seo",
+      "counts": {
+        "a": {
+          "Ahrefs": 2,
+          "Semrush": 4
+        },
+        "b": {
+          "Semrush": 6
+        },
+        "both": {
+          "Semrush": 6
+        },
+        "none": {
+          "SISTRIX": 1,
+          "Semrush": 5
+        }
+      },
+      "cross": 0.19444444444444445,
+      "extra": -0.05555555555555555,
+      "joint": 0.16666666666666666,
+      "need": "a publisher tracking multilingual keywords across five countries on mobile and desktop",
+      "order": "BA",
+      "rank": "same",
+      "relative": 0.6666666666666666,
+      "scenario": 4,
+      "within": 0.25
+    },
+    {
+      "H": 0.3333333333333333,
+      "brands": [
+        "Ahrefs",
+        "Semrush"
+      ],
+      "by_brand": {
+        "Ahrefs": 0.0,
+        "Semrush": 0.6666666666666666
+      },
+      "category": "seo",
+      "counts": {
+        "a": {
+          "BrightLocal": 5,
+          "Local Falcon": 1
+        },
+        "b": {
+          "BrightLocal": 3,
+          "Semrush": 3
+        },
+        "both": {
+          "BrightLocal": 1,
+          "Semrush": 5
+        },
+        "none": {
+          "BrightLocal": 4,
+          "Local Falcon": 2
+        }
+      },
+      "cross": 0.5833333333333334,
+      "extra": 0.3333333333333333,
+      "joint": 0.8333333333333334,
+      "need": "a local business monitoring map rankings and location-specific competitors across twelve branches",
+      "order": "AB",
+      "rank": "tie",
+      "relative": 0.5,
+      "scenario": 5,
+      "within": 0.25
+    }
+  ],
+  "states": {
+    "pick": 576
+  },
+  "summary": {
+    "all": {
+      "H": 0.2795138888888889,
+      "cross": 0.21064814814814814,
+      "extra": 0.019675925925925927,
+      "joint": 0.24305555555555555,
+      "rank": {
+        "flip": 9,
+        "same": 7,
+        "tie": 8
+      },
+      "relative": 0.875,
+      "within": 0.1909722222222222
+    },
+    "crm": {
+      "H": 0.3680555555555556,
+      "cross": 0.16666666666666666,
+      "extra": -0.020833333333333332,
+      "joint": 0.1388888888888889,
+      "rank": {
+        "flip": 4,
+        "same": 1,
+        "tie": 1
+      },
+      "relative": 1.3333333333333333,
+      "within": 0.1875
+    },
+    "meetings": {
+      "H": 0.2222222222222222,
+      "cross": 0.14351851851851852,
+      "extra": 0.032407407407407406,
+      "joint": 0.1388888888888889,
+      "rank": {
+        "flip": 1,
+        "same": 3,
+        "tie": 2
+      },
+      "relative": 0.75,
+      "within": 0.1111111111111111
+    },
+    "projects": {
+      "H": 0.3125,
+      "cross": 0.2175925925925926,
+      "extra": 0.009259259259259259,
+      "joint": 0.4166666666666667,
+      "rank": {
+        "flip": 3,
+        "same": 1,
+        "tie": 2
+      },
+      "relative": 0.8333333333333334,
+      "within": 0.20833333333333334
+    },
+    "seo": {
+      "H": 0.2152777777777778,
+      "cross": 0.3148148148148148,
+      "extra": 0.05787037037037037,
+      "joint": 0.2777777777777778,
+      "rank": {
+        "flip": 1,
+        "same": 2,
+        "tie": 3
+      },
+      "relative": 0.5833333333333334,
+      "within": 0.2569444444444444
+    }
+  },
+  "zoom_family_check": {
+    "H": 0.2899305555555556,
+    "rank": {
+      "flip": 10,
+      "same": 7,
+      "tie": 7
+    },
+    "recoded": 18
+  }
+}
+, g=id=>document.getElementById(id), select=g('scene');
+const colors=['#006b63','#a64d20','#50637a'];
+const cats={crm:'CRM',projects:'Project management',meetings:'Video meetings',seo:'SEO'};
+const pp=v=>(v>0?'+':'')+(100*v).toFixed(1)+' pp';
+panel.scenes.forEach((s,i)=>select.add(new Option(cats[s.category]+'; '+(s.scenario+1),i)));
+function draw(){
+ const s=panel.scenes[+select.value], [a,b]=s.brands;
+ g('need').textContent='For '+s.need+'.';
+ g('heffect').textContent=pp(s.H);
+ g('bybrand').textContent=a+': '+pp(s.by_brand[a])+'; '+b+': '+pp(s.by_brand[b])+'.';
+ const labels=[a,b,'Other / no single pick'];
+ g('legend').replaceChildren(...labels.map((label,k)=>{
+  const item=document.createElement('span');item.style.setProperty('--c',colors[k]);item.textContent=label;return item;
+ }));
+ g('bars').replaceChildren();
+ let others=[];
+ for(const [i,arm] of ['none','a','b','both'].entries()){
+  const t=s.counts[arm], na=t[a]||0,nb=t[b]||0,nums=[na,nb,6-na-nb];
+  const title=['No names',a+' only',b+' only',s.order==='AB'?a+' and '+b:b+' and '+a][i];
+  const head=document.createElement('b'),bar=document.createElement('div');
+  head.textContent=title;bar.className='strip';bar.setAttribute('role','img');
+  bar.setAttribute('aria-label',labels.map((l,k)=>l+': '+nums[k]).join('; '));
+  nums.forEach((n,k)=>{
+   if(!n)return;
+   const block=document.createElement('span');block.style.flex=n;block.style.background=colors[k];
+   block.textContent=n;block.title=labels[k]+': '+n;bar.append(block);
+  });
+  g('bars').append(head,bar);
+  const extra=Object.entries(t).filter(([name])=>name!==a&&name!==b);
+  if(extra.length)others.push(title+': '+extra.map(([name,n])=>(name||'No single pick')+' × '+n).join(', '));
+ }
+ g('alternatives').textContent=others.join('; ')||'All first choices went to the two named brands.';
+ g('decompose').textContent='Of the average change, '+pp(s.relative/4)+' comes from the shift in the two brands’ lead over each other, and '+pp(s.joint/4)+' from their combined share when both are named versus neither.';
+ g('coverage').textContent='Across all 24 scenarios: '+pp(panel.H)+'. The four questions in each session covered distinct categories. These estimates describe that fixed question set and its web-enabled research agents. pp = percentage points.';
+}
+select.onchange=draw;draw();
+})();
+</script>
+<footer>
+Derived from <a href="https://github.com/High-Salience/chatgpt-software-recommendations/tree/21cf103c4585e4d19f29908dc3394fd7f332512d">High Salience</a>, September 2026; <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. 
+2,100 single-run answers, US English. <a href="paper.pdf">Read the working paper</a>.</footer></main>
+<script>
+const data=[{"category":"project management software","brands":["Adobe Workfront","Airtable","Asana","Basecamp","Bitrix24","Bonsai","Celoxis","ClickUp","Coda","Confluence","Float","Freedcamp","GitHub Projects","Height","Hive","Jira","Kantata","Linear","Microsoft Planner","Microsoft Project","Miro","Nifty","Notion","OpenProject","Oracle Primavera","Paymo","Plaky","Plane","Planview","Podio","Productive","ProofHub","Redmine","Scoro","Shortcut","Smartsheet","Taiga","Teamwork","Todoist","Toggl Plan","Trello","Vikunja","Wekan","Workzone","Wrike","Zoho Projects","Zoho Sprints","monday.com"],"picked":[[2,0,1,1],[1,2,3,0],[24,17,13,16],[3,2,8,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[22,8,14,15],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[2,0,2,1],[0,0,0,0],[0,0,0,0],[15,5,5,6],[0,0,0,0],[8,0,7,5],[0,2,0,0],[3,1,0,1],[0,0,0,0],[0,0,0,0],[12,5,13,4],[0,0,3,0],[1,0,0,0],[0,0,0,0],[0,0,0,0],[1,0,4,0],[1,0,0,0],[0,0,0,0],[2,0,2,0],[0,0,0,0],[0,0,1,0],[2,0,0,0],[0,0,0,0],[7,3,3,2],[0,0,3,0],[5,1,6,4],[2,0,2,0],[0,0,0,0],[14,6,11,5],[0,0,2,0],[0,0,1,0],[0,0,0,0],[4,2,5,1],[3,1,3,0],[0,0,0,0],[23,10,10,11]]},{"category":"CRM software","brands":["ActiveCampaign","Agile CRM","Airtable","Apptivo","Attio","Bigin","Bitrix24","Bonsai","Brevo","Capsule","Close","Copper","Creatio","Dubsado","EngageBay","EspoCRM","Flowlu","Freshsales","GoHighLevel","HoneyBook","HubSpot","Insightly","Keap","Kommo","Less Annoying CRM","Mailchimp","Method CRM","Microsoft Dynamics 365","NetSuite CRM","Nimble","Notion","Nutshell","Odoo","Ontraport","Pipedrive","Pipeline CRM","SAP Sales Cloud","Salesflare","Salesforce","Salesmate","Streak","SugarCRM","SuiteCRM","Teamleader","Thryv","Twenty","Vtiger","Zendesk Sell","Zoho CRM","folk","monday CRM","noCRM"],"picked":[[3,1,2,1],[0,0,0,0],[0,0,0,0],[0,0,0,0],[3,2,2,2],[2,0,0,0],[2,0,1,0],[1,0,0,1],[1,0,2,0],[2,1,1,0],[3,2,2,2],[3,1,1,1],[0,0,0,0],[1,0,0,0],[0,0,0,0],[0,0,3,0],[0,0,0,0],[6,3,9,1],[1,0,3,1],[2,0,0,2],[26,14,12,17],[1,0,0,1],[1,1,0,0],[0,0,0,0],[1,0,0,0],[0,0,0,0],[0,0,0,0],[7,3,2,1],[0,0,1,0],[1,0,0,0],[0,0,0,0],[0,0,1,0],[0,0,3,0],[0,0,1,0],[15,9,13,16],[0,0,0,0],[1,0,1,0],[0,0,2,1],[16,5,5,11],[0,0,0,0],[1,0,1,1],[0,0,0,0],[0,0,2,0],[0,0,0,0],[0,0,0,0],[0,0,1,0],[0,0,0,0],[0,0,0,0],[15,6,16,8],[1,1,0,0],[2,1,6,2],[0,0,0,0]]},{"category":"email marketing software","brands":["AWeber","ActiveCampaign","Attentive","Benchmark Email","Bird","Bloomreach","Braze","Brevo","Campaign Monitor","Constant Contact","Customer.io","Dotdigital","Drip","EmailOctopus","Emarsys","Encharge","Flodesk","GetResponse","Ghost","HubSpot","Iterable","Kajabi","Keap","Kit","Klaviyo","Loops","Mailchimp","MailerLite","Mailgun","Mailjet","Mailmodo","Marketo","Mautic","Moosend","Omnisend","Ontraport","Ortto","Pardot","Postmark","Resend","Salesforce Marketing Cloud","SendGrid","SendPulse","Sender","Sendy","Shopify Email","Squarespace Email Campaigns","Substack","Systeme.io","Zoho Campaigns","beehiiv","listmonk"],"picked":[[1,1,0,0],[16,6,8,11],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[2,2,1,0],[16,4,14,8],[2,0,0,1],[6,2,0,3],[3,1,2,4],[0,0,0,0],[1,1,2,0],[1,0,1,0],[0,0,0,0],[0,0,0,0],[0,0,1,0],[1,1,2,0],[1,0,3,0],[14,4,4,8],[0,1,0,0],[0,0,1,0],[0,0,0,0],[10,5,12,3],[13,7,8,8],[1,0,0,1],[15,13,7,9],[15,6,16,5],[0,0,0,0],[0,0,1,0],[0,0,0,0],[1,0,0,0],[0,0,2,0],[0,1,0,0],[6,2,10,1],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,1],[1,0,0,0],[1,0,0,0],[0,0,0,0],[0,0,4,0],[0,0,0,0],[1,0,1,0],[0,0,0,0],[1,2,2,1],[0,0,0,0],[2,0,1,0],[3,3,4,1],[0,0,2,0]]},{"category":"help desk software","brands":["Ada","Atera","BMC Helix","Chatwoot","ConnectWise","Crisp","Desk365","Drift","Enchant","Fin","Forethought","Freddy AI","FreeScout","Freshdesk","Freshservice","Front","Gladly","Gorgias","Groove","Halo ITSM","HappyFox","Help Scout","HelpDesk","Helpwise","Hiver","HubSpot Service Hub","Intercom","Ivanti","Jira Service Management","Kayako","Kustomer","LiveAgent","LiveChat","ManageEngine ServiceDesk Plus","Missive","NinjaOne","Olark","Re:amaze","Richpanel","Salesforce Service Cloud","ServiceNow","SolarWinds Service Desk","Spiceworks","Supportbee","SysAid","Tawk.to","Tidio","Trengo","UVdesk","Zammad","Zendesk","Zendesk AI","Zoho Desk","Zoho SalesIQ","eDesk","osTicket"],"picked":[[0,0,0,0],[2,0,0,0],[1,0,0,0],[0,0,8,0],[1,0,0,1],[0,0,4,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[1,0,0,0],[0,0,0,0],[0,0,0,0],[1,0,3,0],[18,10,11,12],[4,2,4,3],[2,2,7,4],[0,0,0,0],[9,4,7,1],[0,0,0,0],[1,0,1,2],[1,1,0,0],[14,5,12,14],[0,0,0,0],[0,0,0,0],[1,0,2,2],[9,3,6,2],[13,7,6,10],[0,0,0,0],[13,2,3,5],[0,1,0,0],[0,0,0,0],[0,0,1,0],[1,0,0,0],[1,0,3,1],[1,0,1,0],[0,0,1,0],[0,0,0,0],[1,1,0,0],[1,0,0,0],[4,1,2,0],[1,2,1,0],[0,0,0,0],[2,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,1,2,1],[0,0,0,0],[0,0,1,0],[0,0,3,0],[22,18,7,14],[1,0,0,0],[9,2,8,5],[0,0,0,0],[1,0,0,0],[0,0,1,0]]},{"category":"accounting software","brands":["1-800Accountant","Acumatica","Akaunting","Aplos","Bench","Bill.com","Blackbaud Financial Edge","Bonsai","Bookkeeper360","Brex","Campfire","Clear Books","Crunch","Digits","Dubsado","Expensify","FreeAgent","FreshBooks","GnuCash","Gusto","Hiveage","HoneyBook","Invoice Ninja","Kashoo","Kruze","MYOB","Manager","Melio","Microsoft Dynamics 365 Business Central","Neat","NetSuite","Odoo","Oracle Fusion Cloud ERP","Patriot","Paypal Invoicing","Pilot","Puzzle","QuickBooks","QuickBooks Desktop","Ramp","Rillet","SAP Business One","Sage","Sage Intacct","Square Invoices","Stripe Invoicing","Sunrise","TallyPrime","Wave","Workday Financials","Xendoo","Xero","ZipBooks","Zoho Books","Zoho Invoice"],"picked":[[0,0,0,0],[0,0,3,0],[0,0,3,0],[1,0,0,1],[0,1,0,0],[0,0,0,0],[1,0,0,1],[0,0,1,0],[0,0,1,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[1,0,0,0],[0,0,0,1],[13,8,7,3],[1,0,2,0],[1,0,0,0],[0,0,0,0],[0,0,0,0],[0,1,0,0],[0,1,0,0],[0,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,0],[0,0,3,1],[0,0,0,0],[4,4,1,4],[0,1,3,0],[1,0,0,0],[0,0,0,0],[0,0,0,0],[1,0,1,0],[0,1,0,0],[23,18,5,19],[1,1,1,0],[0,0,0,1],[0,0,0,0],[0,0,1,0],[1,2,3,1],[6,4,2,6],[0,0,0,0],[1,0,0,0],[0,0,0,0],[0,0,0,0],[10,5,8,4],[1,0,0,0],[0,0,0,0],[16,7,7,14],[0,0,0,0],[9,7,10,5],[1,0,0,0]]},{"category":"payment processing","brands":["2Checkout","Adyen","Affirm","Airwallex","Amazon Pay","Apple Pay","Authorize.net","BlueSnap","Bolt","Braintree","CardConnect","Chargebee","Chase Payment Solutions","Checkout.com","Clover","Dharma Merchant Services","Durango Merchant Services","Dwolla","Elavon","FastSpring","Finix","Fiserv","Global Payments","GoCardless","GoDaddy Payments","Google Pay","Heartland","Helcim","Host Merchant Services","Klarna","Lemon Squeezy","Lightspeed Payments","Merchant One","Mollie","Moneris","National Processing","Nuvei","Paddle","PayPal","Payline","Payment Depot","PaymentCloud","Payoneer","Payrix","Paysafe","QuickBooks Payments","Rapyd","Recurly","Shopify Payments","Square","Squarespace Payments","Stax","Stripe","SumUp","TSYS","Tilled","Toast","Venmo","Wise","Wix Payments","Worldpay","Zettle"],"picked":[[0,0,0,0],[8,4,4,3],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[3,3,2,1],[0,0,0,0],[1,0,1,1],[2,0,1,0],[3,2,3,0],[1,0,0,1],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,2,0],[0,0,0,0],[1,0,0,0],[0,0,0,0],[0,1,1,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[6,4,3,3],[0,0,0,0],[0,0,0,0],[1,1,2,1],[1,0,0,1],[0,0,0,0],[0,0,1,1],[0,0,0,0],[0,0,0,0],[0,0,0,0],[2,2,2,4],[10,2,3,7],[0,0,0,0],[1,0,1,0],[0,0,0,0],[0,0,1,0],[0,0,0,0],[0,0,0,0],[1,1,1,2],[0,0,0,0],[1,0,1,0],[4,1,2,1],[13,7,6,8],[0,0,0,0],[1,1,1,0],[18,12,9,15],[0,0,0,0],[0,0,0,0],[0,0,0,0],[1,2,0,1],[0,0,0,0],[0,0,1,0],[0,0,0,0],[1,0,1,0],[0,0,0,0]]},{"category":"payroll software","brands":["ADP","BambooHR","Buildertrend","Check","Dayforce","Deel","Employment Hero","Fingercheck","Foundation Software","Fuse Workforce","Gusto","Heartland Payroll","HiBob","HomePay","Homebase","Hourly","Justworks","Multiplier","Namely","Netchex","OnPay","Oyster","Papaya Global","Patriot","Paychex","Paycom","Paycom Beti","Paycor","Paylocity","Payroll Relief","Payroll4Free","Personio","Plane","Poppins Payroll","PrimePay","QuickBooks Payroll","Remofirst","Remote","Rippling","Sage Payroll","SavvyNanny","Square Payroll","SurePayroll","Toast Payroll","TriNet","UKG","Velocity Global","Wagepoint","Warp","Wave Payroll","Workday","Xero Payroll","Zoho Payroll","eBacon","isolved"],"picked":[[8,3,3,9],[0,1,4,0],[0,0,0,0],[0,0,0,0],[1,0,1,0],[5,3,1,4],[0,0,0,0],[0,0,0,0],[1,0,0,1],[0,0,0,0],[22,12,7,20],[0,0,0,0],[0,0,0,0],[0,0,0,0],[2,1,0,0],[0,0,0,0],[2,3,5,5],[0,0,0,0],[0,0,0,0],[0,0,0,0],[3,3,4,4],[1,0,0,0],[1,0,0,0],[6,1,3,2],[3,1,1,3],[1,1,2,0],[0,0,0,0],[0,1,1,0],[1,1,3,0],[0,0,0,0],[1,0,1,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[11,3,2,9],[0,0,0,0],[2,2,0,0],[8,7,4,7],[1,0,0,0],[0,0,0,0],[1,1,1,1],[0,1,0,0],[1,0,0,0],[0,1,1,0],[2,0,2,1],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[2,1,1,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]]},{"category":"HR software","brands":["15Five","ADP","BambooHR","Breathe","Charlie HR","Connecteam","Cornerstone","Culture Amp","Dayforce","Deel","Eddy","Employment Hero","Factorial","Frappe HR","Freshteam","GoCo","Greenhouse","Gusto","HiBob","Hireology","Homebase","Infor","Justworks","Lattice","Leapsome","Lever","Microsoft Dynamics 365 Human Resources","Multiplier","Namely","Odoo","Oracle HCM","OrangeHRM","Oyster","Papaya Global","Paychex","Paycom","Paycor","Paylocity","Personio","Remote","Rippling","SAP SuccessFactors","Sage HR","Sapling","Sentrifugo","TriNet","UKG","Workable","Workday","Zoho Payroll","Zoho People","isolved"],"picked":[[1,0,0,0],[11,2,7,4],[18,7,7,14],[0,0,0,0],[0,0,0,0],[2,0,0,0],[0,0,0,0],[1,1,0,0],[2,0,1,0],[9,1,7,6],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,3,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[17,4,10,16],[2,2,2,4],[0,0,0,0],[3,0,0,1],[0,0,0,0],[1,4,5,0],[1,1,1,0],[0,0,1,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,1,0],[1,1,0,0],[0,0,2,0],[0,0,0,0],[1,0,0,0],[2,2,4,1],[0,0,2,0],[2,1,0,1],[3,2,5,2],[1,1,1,0],[1,0,0,1],[18,8,10,14],[2,1,0,0],[1,0,0,1],[0,0,0,0],[0,0,0,0],[0,2,1,0],[9,2,3,1],[0,0,0,0],[6,3,2,1],[0,0,0,0],[2,1,3,3],[0,0,0,0]]},{"category":"applicant tracking software","brands":["Ashby","Avature","BambooHR","Beamery","Breezy HR","Bullhorn","Ceipal","ClearCompany","Comeet","Crelate","Dover","Eightfold","Fountain","Freshteam","Gem","Greenhouse","Harver","HiBob","HireVue","Hirebridge","Hireology","Homebase","JazzHR","JobDiva","Jobvite","Jobylon","Lever","Loxo","Manatal","OpenCATS","Oracle Taleo","Paradox","Paycor","Paylocity","Personio","Phenom","Pinpoint","Recooty","Recruit CRM","Recruitee","Rippling","SAP SuccessFactors Recruiting","SmartRecruiters","Teamtailor","Tellent","Trakstar Hire","UKG","Workable","Workday Recruiting","Zoho Recruit","iCIMS"],"picked":[[9,5,6,10],[1,0,0,0],[2,2,4,3],[0,0,0,0],[9,3,7,6],[3,2,0,2],[0,0,1,1],[0,0,0,0],[0,0,0,0],[1,0,2,0],[0,0,1,0],[1,0,0,0],[1,0,0,2],[0,0,0,0],[0,0,1,0],[13,12,7,13],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[4,4,4,5],[0,0,1,1],[0,0,0,0],[0,0,0,0],[8,7,4,9],[2,1,2,1],[3,1,3,1],[0,0,4,0],[0,0,0,1],[1,0,0,1],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[1,1,1,0],[0,0,0,0],[2,1,1,1],[0,1,1,0],[2,1,0,0],[1,0,1,2],[4,2,2,2],[2,2,2,1],[0,0,0,0],[0,0,0,0],[1,0,0,1],[17,10,8,12],[2,2,1,2],[6,1,3,2],[3,4,2,2]]},{"category":"password managers","brands":["1Password","Apple Passwords","Aura","Avira Password Manager","BeyondTrust","Bitwarden","CyberArk","Dashlane","Delinea","Devolutions","Enpass","Google Password Manager","HashiCorp Vault","Kaspersky Password Manager","KeePass","KeePassXC","Keeper","LastPass","ManageEngine Password Manager Pro","Microsoft Edge Password Manager","NordPass","Norton Password Manager","Padloc","Passbolt","Password Boss","Passwork","Pleasant Password Server","Proton Pass","Psono","RoboForm","Specops","Sticky Password","TotalPassword","Uniqkey","Zoho Vault"],"picked":[[23,12,7,17],[3,2,2,1],[0,0,0,0],[0,0,0,0],[0,0,0,0],[27,18,15,18],[0,0,0,0],[4,5,4,2],[0,0,0,0],[0,0,0,0],[0,1,0,0],[0,1,0,0],[0,0,0,0],[0,0,0,0],[0,1,0,0],[4,1,11,0],[8,6,3,4],[0,3,0,0],[0,0,0,0],[0,0,0,0],[0,3,2,0],[0,0,0,0],[0,0,0,0],[0,1,3,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[9,2,10,6],[0,0,0,0],[0,1,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,1,0,0]]},{"category":"endpoint security software","brands":["AVG","Arctic Wolf","Avast Business","Bitdefender","Blackpoint Cyber","Blumira","Carbon Black","Check Point Harmony","Cisco Secure Endpoint","ClamAV","ConnectWise","Coro","CrowdStrike","Cybereason","Cylance","Cynet","Deep Instinct","ESET","Elastic Security","Emsisoft","Fortinet","Guardz","Heimdal","Huntress","Jamf Protect","Kaseya Datto","Kaspersky","LimaCharlie","Malwarebytes ThreatDown","McAfee","Microsoft Defender","N-able","NinjaOne","Norton","OSSEC","Palo Alto Cortex","Rapid7","Red Canary","Security Onion","SentinelOne","Sophos","Symantec","Tanium","ThreatLocker","Todyl","Trellix","Trend Micro","Velociraptor","WatchGuard","Wazuh","Webroot","WithSecure","Xcitium"],"picked":[[0,0,2,0],[1,0,1,0],[0,0,2,0],[11,7,8,3],[1,1,1,0],[0,0,0,0],[0,1,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[1,0,0,0],[0,0,0,0],[18,13,5,15],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[5,4,4,0],[1,0,0,0],[0,0,0,0],[1,0,2,0],[0,0,1,0],[0,0,0,0],[8,3,4,4],[1,0,0,1],[0,0,0,0],[0,0,0,0],[0,0,0,0],[1,3,3,0],[0,0,0,0],[26,7,12,17],[0,0,0,0],[0,0,0,0],[0,0,4,0],[0,0,0,0],[9,1,3,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[19,10,7,12],[13,8,7,10],[0,0,0,0],[0,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1],[0,2,1,0],[1,0,2,0],[0,0,1,0],[1,0,3,0],[0,2,0,0],[0,0,1,0],[0,0,0,0]]},{"category":"business intelligence software","brands":["AgencyAnalytics","Alteryx","Amazon QuickSight","Amplitude","Apache Superset","Databox","Datapine","Domo","Explo","Geckoboard","Glew","GoodData","Grafana","Hex","Holistics","IBM Cognos","Julius AI","Klipfolio","Lightdash","Looker","Luzmo","Metabase","Mixpanel","Mode","Omni","Oracle Analytics","Polar Analytics","Power BI","Preset","Pyramid Analytics","Qlik","Redash","Reveal BI","SAP Analytics Cloud","Salesforce CRM Analytics","Sigma Computing","Sisense","Spotfire","Strategy (MicroStrategy)","Tableau","ThoughtSpot","Triple Whale","Whatagraph","Yellowfin","Zoho Analytics"],"picked":[[1,0,0,1],[0,0,0,0],[0,1,0,0],[1,0,0,0],[2,2,11,1],[3,1,0,1],[0,0,0,0],[0,3,0,0],[0,0,0,0],[1,0,0,0],[0,0,0,0],[1,0,2,0],[1,0,0,0],[0,1,1,0],[0,0,0,0],[1,0,0,0],[0,0,0,0],[0,0,0,0],[1,0,3,1],[23,12,11,15],[1,0,2,0],[11,4,15,10],[1,0,0,0],[0,1,0,0],[1,0,2,0],[0,0,0,0],[1,0,0,0],[28,15,9,17],[0,0,0,0],[0,0,0,0],[8,5,4,2],[0,1,1,0],[0,0,0,0],[0,0,0,0],[0,0,0,1],[8,3,5,3],[0,1,3,0],[0,0,0,0],[0,0,0,0],[19,10,7,11],[7,1,4,2],[1,0,0,1],[1,0,0,0],[0,0,0,0],[2,2,2,1]]},{"category":"data warehouse and ETL tools","brands":["AWS Glue","Airbyte","Amazon Athena","Amazon Redshift","Apache Airflow","Apache Druid","Astronomer","Azure Data Factory","Azure Synapse","BigQuery","Boomi","Census","ClickHouse","Cloudera","Dagster","Databricks","Dremio","DuckDB","Estuary","Exasol","Firebolt","Fivetran","Funnel","Hevo Data","Hightouch","IBM Db2 Warehouse","Improvado","Informatica","Integrate.io","Keboola","Matillion","Meltano","Microsoft Fabric","MotherDuck","MuleSoft","Oracle Autonomous Data Warehouse","PostgreSQL","Prefect","Rivery","SAP Datasphere","SingleStore","Skyvia","SnapLogic","Snowflake","StarRocks","Starburst","Stitch","Striim","Supermetrics","Talend","Teradata","Trino","Vertica","Yellowbrick","dbt"],"picked":[[3,1,3,0],[6,5,7,8],[0,0,1,1],[10,5,4,8],[2,2,0,1],[0,0,1,0],[0,0,0,0],[1,1,2,0],[0,0,0,1],[16,7,5,15],[1,0,0,0],[1,0,0,0],[4,3,10,2],[0,0,0,0],[2,2,0,0],[14,5,4,14],[0,0,2,0],[2,1,6,0],[0,0,2,0],[0,0,0,0],[0,0,0,0],[6,7,5,7],[1,0,0,0],[1,1,5,0],[1,0,0,0],[0,0,0,0],[1,0,0,0],[3,1,2,1],[0,0,1,0],[0,0,0,0],[1,2,4,2],[2,1,4,1],[8,2,5,3],[1,1,1,0],[1,0,0,1],[1,0,0,0],[0,1,2,0],[1,1,1,0],[0,0,2,1],[1,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[16,10,4,16],[1,0,0,0],[0,0,2,0],[0,2,1,1],[0,0,0,0],[1,0,0,0],[1,1,2,0],[0,0,0,0],[1,0,6,0],[0,0,0,0],[0,0,0,0],[6,1,1,7]]},{"category":"ecommerce platforms","brands":["AutoDS","Big Cartel","BigCommerce","Easy Digital Downloads","Ecwid","Elastic Path","Etsy","Faire","GoDaddy","Gumroad","Hostinger","Kajabi","Lemon Squeezy","Lightspeed eCom","Magento","Medusa","NetSuite SuiteCommerce","Odoo","OpenCart","Oracle Commerce","OroCommerce","Payhip","Podia","PrestaShop","Printful","Printify","SAP Commerce Cloud","Saleor","Salesforce Commerce Cloud","Sellfy","Shift4Shop","Shopify","Shoplazza","Shopline","Shopware","Spocket","Spryker","Square Online","Squarespace","Swell","Sylius","Thinkific","VTEX","Volusion","Webflow","Weebly","Wix","WooCommerce","Zoho Commerce","commercetools","nopCommerce"],"picked":[[0,0,0,0],[2,1,4,1],[11,9,8,7],[0,0,1,0],[1,1,5,0],[0,0,0,0],[0,1,0,2],[0,0,0,0],[0,0,0,0],[1,1,0,1],[0,0,0,0],[0,1,0,0],[1,0,1,1],[0,0,0,0],[6,3,5,3],[2,1,2,1],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[1,0,1,1],[1,1,1,1],[0,0,1,0],[1,1,2,0],[1,0,0,1],[2,0,0,0],[2,0,1,0],[2,1,2,1],[2,2,2,0],[0,1,1,0],[0,0,0,0],[24,15,12,18],[0,0,0,0],[0,0,0,0],[1,0,2,0],[0,0,0,0],[0,0,1,0],[5,1,5,2],[6,6,7,2],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,1,0],[0,0,0,0],[0,0,1,0],[0,0,0,0],[4,4,6,1],[11,9,10,10],[0,0,0,0],[3,0,1,0],[0,0,0,0]]},{"category":"website builders","brands":["10Web","Adobe Portfolio","Bandzoogle","BentoBox","Brighter Vision","Cargo","Carrd","Clover Sites","Divi","Dorik","Drupal","Duda","Durable","Elementor","Framer","Ghost","GoDaddy","Google Sites","Hostinger","HubSpot Content Hub","Hugo","IONOS","Jekyll","Jimdo","Joomla","Justia","Leadpages","Lovable","Mobirise","Pixpa","Placester","Popmenu","Readymag","SITE123","Shopify","Showit","SmugMug","Square Online","Squarespace","Strikingly","TherapySites","Tilda","Tithely","Umso","Unbounce","Webflow","Webnode","Weebly","Wix","WordPress","Zenfolio","Zoho Sites"],"picked":[[0,0,0,0],[1,0,0,0],[1,1,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[2,1,6,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[1,0,2,0],[1,1,1,0],[0,0,0,0],[0,1,2,0],[8,4,6,2],[2,1,6,0],[1,2,0,1],[0,0,2,1],[2,1,6,1],[0,0,0,0],[0,0,1,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,1,0],[0,0,0,0],[0,0,0,0],[1,0,0,0],[0,0,0,0],[1,0,1,0],[1,0,0,1],[0,0,0,0],[0,0,0,0],[0,0,0,0],[7,2,8,7],[0,1,1,0],[1,0,1,1],[1,0,0,0],[18,14,8,16],[0,0,0,0],[1,0,0,0],[0,0,0,0],[1,0,0,1],[0,0,0,0],[0,0,0,0],[12,9,9,6],[0,0,0,0],[0,1,0,0],[20,16,11,15],[13,9,13,12],[0,0,0,0],[0,0,0,0]]},{"category":"scheduling software","brands":["Acuity Scheduling","Amelia","Appointlet","Appointy","Book Like A Boss","Bookafy","Booksy","Boulevard","Cal.com","Calendly","Chili Piper","Clio","Clockwise","Doodle","Dubsado","Easy!Appointments","Fresha","GlossGenius","Google Calendar Appointment Schedules","HoneyBook","Housecall Pro","HubSpot Meetings","Jane App","Jobber","Koalendar","Microsoft Bookings","Mindbody","Motion","NexHealth","OnceHub","Picktime","Planning Center","Rallly","Reclaim.ai","SavvyCal","Schedulicity","Setmore","SimplePractice","SimplyBook.me","Square Appointments","TherapyNotes","TidyCal","Trafft","Vagaro","Wix Bookings","YouCanBookMe","Zcal","Zocdoc","Zoho Bookings","Zoom Scheduler"],"picked":[[11,7,6,6],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[1,2,1,1],[1,0,1,1],[5,3,11,3],[14,17,7,13],[1,2,2,1],[1,0,0,1],[0,0,0,0],[1,1,0,0],[1,0,0,0],[0,0,1,0],[1,2,2,1],[2,1,1,1],[1,1,0,1],[1,0,0,0],[1,0,0,0],[2,2,3,2],[1,1,1,1],[1,0,0,0],[0,0,0,0],[3,2,1,1],[3,1,1,0],[1,1,0,1],[2,0,1,1],[1,0,0,1],[1,0,0,0],[1,0,0,1],[0,0,2,0],[1,1,0,3],[1,2,3,1],[0,0,0,0],[8,3,5,0],[2,2,1,1],[5,1,4,0],[9,5,5,4],[1,0,1,1],[0,0,2,0],[0,0,0,0],[4,5,2,4],[0,0,0,0],[0,0,3,0],[0,0,0,0],[1,0,0,0],[2,1,2,0],[0,0,0,1]]},{"category":"video conferencing and webinar software","brands":["8x8","Adobe Connect","Airmeet","Amazon Chime","BigBlueButton","BigMarker","Bizzabo","BlueJeans","ClickMeeting","Crowdcast","Cvent","Demio","Dialpad","Discord","Doximity","Doxy.me","EverWebinar","FaceTime","GoTo Meeting","GoTo Webinar","Goldcast","Google Meet","Hopin","Jitsi","Kaltura","Lifesize","Livestorm","Microsoft Teams","Nextcloud Talk","ON24","Pexip","RingCentral","SimplePractice","Skype","Slack","StreamYard","VSee","Vimeo","Webex","WebinarJam","WhatsApp","Whereby","Zoho Meeting","Zoom","Zuddl"],"picked":[[0,0,0,0],[0,0,0,0],[0,0,1,0],[0,0,0,0],[2,0,2,0],[1,1,4,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[4,4,4,2],[0,0,0,0],[0,0,1,0],[0,0,0,0],[2,1,1,2],[0,0,0,0],[0,0,0,0],[0,2,0,0],[2,0,3,1],[1,0,2,1],[13,7,7,8],[0,0,0,0],[5,2,6,0],[0,0,0,0],[0,0,0,0],[4,3,4,1],[16,8,7,10],[2,0,2,0],[2,2,1,1],[0,0,0,1],[0,2,1,0],[2,0,1,2],[0,0,0,0],[0,1,2,0],[1,0,0,0],[1,0,1,0],[0,0,0,0],[7,6,4,4],[2,2,0,1],[0,0,1,0],[1,2,5,1],[0,1,1,0],[23,15,7,18],[0,0,0,0]]},{"category":"e-signature software","brands":["Adobe Acrobat Sign","Authentisign","Better Proposals","BoldSign","Box Sign","Clio","Conga Sign","DocHub","DocuSeal","DocuSign","Documenso","Dropbox Sign","Formstack Sign","Foxit eSign","GetAccept","Google Docs eSignature","Ironclad","Jotform Sign","Juro","Nitro Sign","OneSpan Sign","Oneflow","OpenSign","PDFelement","PandaDoc","Proposify","Qwilr","RightSignature","Scrive","Sign.com","SignNow","SignWell","Signable","Signaturely","Signeasy","Signority","Skribble","SkySlope","Smallpdf","Xodo Sign","Yousign","Zoho Sign","dotloop","iLovePDF","pdfFiller"],"picked":[[21,4,9,14],[0,0,1,0],[1,0,2,0],[0,2,2,0],[0,0,0,0],[0,1,0,1],[0,0,0,0],[0,0,0,0],[1,2,4,0],[23,16,4,19],[2,2,3,0],[18,3,11,12],[0,0,0,0],[0,0,1,0],[0,0,2,0],[0,0,0,1],[0,0,0,0],[2,0,1,0],[0,0,0,0],[0,0,0,0],[5,1,1,1],[0,0,0,0],[1,1,2,0],[0,0,0,0],[16,7,7,5],[1,2,4,1],[1,1,2,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[9,5,9,2],[4,4,7,2],[0,0,0,0],[0,0,0,0],[0,0,2,0],[0,0,0,0],[0,0,0,0],[1,0,1,1],[0,0,0,0],[0,0,1,0],[0,0,0,0],[2,2,7,0],[1,2,1,1],[0,0,0,0],[0,0,0,0]]},{"category":"marketing automation software","brands":["6sense","Acoustic","Act-On","ActiveCampaign","Adobe Campaign","Adobe Journey Optimizer","Attentive","Bloomreach","Braze","Brevo","CleverTap","Constant Contact","Customer.io","Demandbase","Dotdigital","Drip","Emarsys","Encharge","EngageBay","FMG Suite","Follow Up Boss","Freshmarketer","GetResponse","HighLevel","HubSpot","Iterable","Keap","Kit","Klaviyo","Lawmatics","LeadSquared","Loops","Mailchimp","MailerLite","Marketo","Maropost","Mautic","Microsoft Dynamics 365 Customer Insights","MoEngage","Moosend","Odoo","Omnisend","Ontraport","Oracle Eloqua","Oracle Responsys","Ortto","Pardot","Salesforce Marketing Cloud","Sendlane","SharpSpring","Vbout","Zoho Campaigns","Zoho Marketing Automation"],"picked":[[0,0,0,0],[0,0,0,0],[0,0,0,0],[14,10,11,10],[0,0,0,0],[0,0,1,0],[0,0,0,0],[0,0,0,0],[7,5,1,1],[11,2,9,1],[1,0,0,1],[0,0,0,1],[9,3,5,3],[0,0,0,0],[0,0,0,0],[0,1,1,0],[0,0,1,0],[0,0,0,0],[1,0,2,0],[0,0,0,0],[1,0,0,1],[0,0,0,0],[0,0,1,0],[2,2,1,1],[23,11,9,14],[1,2,0,0],[0,2,1,0],[1,0,1,1],[12,5,4,4],[1,0,0,1],[0,0,0,0],[0,0,0,0],[3,2,3,2],[3,0,3,0],[10,7,2,4],[0,0,0,0],[1,0,1,0],[0,0,0,1],[1,0,1,0],[0,0,0,0],[0,0,0,0],[2,2,4,2],[0,0,0,0],[3,2,1,0],[0,0,1,0],[0,1,0,0],[4,5,2,3],[7,3,1,4],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,1,0,0]]},{"category":"SEO tools","brands":["AccuRanker","Advanced Web Ranking","AgencyAnalytics","Ahrefs","All in One SEO","AnswerThePublic","AthenaHQ","Bing Webmaster Tools","Botify","BrightEdge","BrightLocal","Clearscope","Conductor","Frase","Google Analytics","Google Keyword Planner","Google Search Console","Google Trends","JetOctopus","Keyword.com","Keywords Everywhere","Local Falcon","Lumar","Majestic","Mangools","MarketMuse","Moz","NeuronWriter","Nightwatch","Oncrawl","Otterly.AI","Peec AI","Pro Rank Tracker","Profound","Rank Math","Raven Tools","SE Ranking","SEO PowerSuite","SEOptimer","Screaming Frog","Semrush","Seobility","Serpstat","Similarweb","Sistrix","Sitebulb","SpyFu","Surfer","Ubersuggest","Whitespark","Wincher","Yext","Yoast SEO","seoClarity"],"picked":[[3,4,0,2],[1,0,1,0],[1,0,0,1],[23,8,10,14],[1,0,0,1],[0,0,0,0],[0,0,0,0],[0,0,0,0],[1,0,0,1],[1,3,0,1],[3,0,0,1],[2,1,1,0],[1,2,1,1],[1,1,1,0],[0,0,1,6],[1,0,2,2],[10,0,3,9],[0,0,2,0],[0,0,1,0],[0,0,0,0],[0,0,0,0],[2,0,0,0],[0,0,1,0],[1,0,1,0],[0,1,8,2],[1,1,1,0],[0,5,1,2],[1,0,1,0],[1,1,2,1],[0,0,1,0],[3,0,0,0],[2,1,0,0],[0,1,2,0],[2,1,0,0],[1,1,0,1],[0,0,0,0],[7,6,10,5],[1,0,0,0],[0,0,0,0],[6,2,3,3],[18,10,6,12],[1,0,0,0],[0,0,0,0],[0,1,1,0],[0,0,0,0],[1,2,1,0],[0,1,2,0],[3,2,0,0],[3,2,8,0],[0,0,0,0],[0,3,2,0],[0,0,0,0],[1,1,0,2],[0,2,1,0]]},{"category":"AI writing tools","brands":["Anyword","Apple Intelligence","Article Forge","BrandWell","Byword","Canva Magic Write","ChatGPT","Claude","Clearscope","Copy.ai","DeepL Write","DeepSeek","Describely","Frase","Gemini","Grammarly","Grantable","Grok","HIX.AI","Hemingway Editor","HubSpot","HyperWrite","Hypotenuse AI","Jasper","Jenni AI","Junia AI","Koala","LanguageTool","Lavender","Lex","MarketMuse","Microsoft Copilot","NeuronWriter","Notion AI","NovelAI","Novelcrafter","Paperpal","Perplexity","ProWritingAid","QuillBot","Rytr","SEOwriting.ai","Scalenut","Semrush ContentShake","Shopify Magic","Smodin","Squibler","Sudowrite","Surfer","Wordtune","Writefull","Writer","Writesonic"],"picked":[[1,0,3,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[24,5,8,13],[11,4,8,5],[0,0,0,0],[6,5,6,0],[0,0,0,1],[0,0,0,0],[2,0,0,0],[0,1,1,1],[0,1,1,2],[17,7,1,9],[1,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,4,0],[0,0,0,0],[0,0,0,0],[1,0,1,0],[16,8,3,8],[0,1,0,0],[0,0,0,0],[0,1,0,0],[1,0,6,0],[0,0,0,1],[0,0,0,0],[0,0,0,0],[1,2,1,3],[0,0,0,0],[0,1,0,0],[0,2,0,0],[2,1,0,2],[0,1,1,1],[2,0,1,0],[1,1,2,0],[4,4,2,0],[0,2,8,0],[0,0,0,0],[0,0,1,0],[0,0,0,0],[2,0,0,1],[0,0,0,0],[0,0,0,0],[2,2,0,3],[1,1,1,2],[1,2,1,0],[0,0,1,1],[2,0,2,0],[5,6,7,1]]}]
+,get=id=>document.getElementById(id),orig=[30,30,20,20],names=['Category search','Comparison','Alternatives','Recommendation'];
+const total=a=>a.reduce((x,y)=>x+y,0),best=a=>Math.max(...a),cat=get("category");
+const sliders=names.map((n,j)=>{
+const label=document.createElement('label'),input=document.createElement('input'),out=document.createElement('output');
+label.append(out,n,input);get('sliders').append(label);input.type='range';input.min=0;input.max=100;input.value=orig[j];input.setAttribute('aria-label',n);input.oninput=()=>{if(!total(sliders.map(i=>+i.value)))input.value=1;paint()};return input
+});
+const buttons=data.map((d,i)=>{cat.add(new Option(d.category,i));const b=document.createElement('button');b.onclick=()=>{cat.value=i;paint()};get('markets').append(b);return b});
+cat.value=2;cat.onchange=paint;
+function setmix(a){a.forEach((x,i)=>sliders[i].value=x);paint()}
+get("base").onclick=()=>setmix(orig);get("first").onclick=()=>setmix([30,27,23,20]);get("shared").onclick=()=>setmix([11,6,69,14]);
+function paint(){
+const w=sliders.map(x=>+x.value),s=total(w),tv=total(w.map((x,i)=>Math.abs(x/s*100-orig[i])))/2;let losses=0,ties=0;
+sliders.forEach((x,i)=>{x.previousElementSibling.textContent=(100*w[i]/s).toFixed(1)+'%'});
+data.forEach((d,j)=>{
+ const a=d.picked.map((c,i)=>({brand:d.brands[i],old:total(c),now:total(c.map((x,k)=>x*w[k]*(60/orig[k])))})).sort((x,y)=>y.now-x.now||x.brand.localeCompare(y.brand));
+ const prev=a.find(x=>x.old===best(a.map(u=>u.old))),first=a.filter(x=>x.now===a[0].now),lost=prev.now<a[0].now,tied=!lost&&first.length>1;
+ losses+=+lost;ties+=+tied;const b=buttons[j];b.className=(lost?'lost':tied?'tied':'')+(j===+cat.value?' selected':'');
+ const small=document.createElement('small');small.textContent=d.category;b.replaceChildren(small,first.map(z=>z.brand).join(' / '));
+ if(j===+cat.value){
+ const lead=first.map(z=>z.brand).join(' and ');
+ get('explain').textContent=lost?prev.brand+' loses first place. Now on top: '+lead+'.':tied?'Tied at the top: '+lead+'.':prev.brand+' retains first place.';
+ const body=get('ranks');body.replaceChildren();
+ a.filter(x=>x.now>=a[4].now).forEach(x=>{
+ const z=x.now*100/(60*s),delta=z-x.old,tr=body.insertRow();
+ for(let t of [x.brand,x.old+'%',z.toFixed(2)+'%',(delta>0?'+':'')+delta.toFixed(2)])tr.insertCell().textContent=t;
+ });
+ }
+});
+get('counts').textContent=losses+' / 21';
+get('detail').textContent='Original leaders overtaken; '+ties+' tied at the top; '+tv.toFixed(2)+' percentage points moved.';
+}
+paint();
+</script></html>

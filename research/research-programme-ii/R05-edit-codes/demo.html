@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distances between ternary words | Ningan Jiang</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f8f7f3;color:#16283e;font:16px/1.55 system-ui,sans-serif}main{width:min(1080px,92vw);margin:auto;padding:32px 0 56px}header{display:flex;justify-content:space-between;gap:16px;align-items:center;color:#006b63;font-size:.83rem;font-weight:650;letter-spacing:.04em}h1,h2{font-family:Georgia,serif;line-height:1.12;font-weight:normal;margin:0}h1{font-size:clamp(2.25rem,5.2vw,4.1rem);margin:36px 0 14px;letter-spacing:-.03em}h2{font-size:1.65rem;margin-bottom:14px}p{margin:0 0 16px}.intro{max-width:770px;font-size:1.1rem;color:#425565}.panel{background:white;border:1px solid #d9e1db;border-radius:16px;padding:clamp(15px,3vw,28px);min-width:0}.split{display:grid;grid-template-columns:minmax(290px,2fr) minmax(0,3fr);gap:18px;margin:22px 0}button,input,select{font:inherit;color:inherit}button,select,input[type=number],input[type=text]{border:1px solid #b0c2bf;border-radius:7px;background:#fff;padding:8px 12px;min-height:43px;max-width:100%}button,select{cursor:pointer}button:hover{background:#eaf3ef;border-color:#006b63}button[aria-pressed=true],.fill{background:#006b63;color:#fff;border-color:#006b63}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b95116;outline-offset:3px}button.fill:hover{background:#00514a}input[type=range]{width:100%;margin:0;accent-color:#006b63}a{color:#006b63;text-underline-offset:.2em}small,.quiet{color:#49606b;font-size:.9rem;line-height:1.45}.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.summary{border-top:1px solid #dae4de;padding-top:14px;margin-top:18px}.ok{color:#006b63}.warn{color:#a03912}strong,b{font-weight:650}code,.digits{font-family:Consolas,monospace;font-variant-numeric:tabular-nums}.tag{background:#e2f0eb;padding:3px 9px;border-radius:6px;color:#005c55;font-size:.85rem}.numeral{font:2.2rem Georgia,serif;display:block;color:#006b63;overflow-wrap:anywhere;margin-bottom:6px}footer{margin-top:25px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:14px}footer small{max-width:580px}@media(max-width:780px){.split{grid-template-columns:1fr}header{font-size:.75rem}main{padding-top:20px}h1{margin-top:24px}}@media(max-width:390px){main{width:94vw}.panel{padding:13px}button,select{padding:8px}header{align-items:start;flex-wrap:wrap;gap:3px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:6px}.grid button{font:1rem Consolas,monospace;padding:7px 4px}.grid button.clash{color:#983314;background:#ffe8d9;border-color:#d8906e}.grid button.clash[aria-pressed=true]{box-shadow:inset 0 0 0 2px #983314}.metrics{display:flex;flex-wrap:wrap;gap:15px 32px;padding-top:18px}.metrics small{display:block}.metrics span{font:2rem Georgia,serif;color:#006b63}.chart{margin-top:20px}.hist{display:grid;grid-template-columns:32px 1fr 45px;gap:9px;margin-top:5px;align-items:center}.bar{height:16px;background:#d9ebe5;border-radius:3px}.bar div{background:#006b63;height:100%;border-radius:3px}.hist span:last-child{text-align:right}.digits{letter-spacing:.075em}.paired{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-top:16px}.aligned{display:inline-block;background:#eff2ee;border-radius:8px;max-width:100%;overflow-x:auto;padding:8px 10px;font:clamp(.88rem,2.4vw,1.18rem)/1.6 Consolas,monospace;letter-spacing:.13em;white-space:pre}.aligned mark{color:#883305;background:#f6dfbc;border-radius:1px}.grid button:hover{border-color:#006b63}input[type=text]{font:1.1rem Consolas,monospace;width:min(100%,230px)}.hint{margin-top:12px;margin-bottom:0}.nearest{margin:12px 0 4px}.legend{font-size:.82rem;color:#53636f;margin:5px 0 8px}.smalltitle{font-size:.84rem;font-weight:650;color:#006b63;letter-spacing:.05em}@media(max-width:850px){.paired{grid-template-columns:1fr}.grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+</style>
+<nav aria-label="Notebook" style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:12px 6px;background:#16283e;font:14px system-ui"><a style="color:white" href="../../index.html#programme-ii">← Research notebook</a><a style="color:white" href="paper.pdf">PDF</a><a style="color:white" href="https://github.com/0x4649584d45/ai-research-notebook/tree/main/research-programme-ii/R05-edit-codes">Code and evidence ↗</a></nav><main>
+<header><span>AI Research Notebook</span><span>R05 &nbsp; / &nbsp; Coding theory</span></header>
+<h1>Distances between ternary words</h1>
+<p class="intro">These four sets of words improve the published lower bounds on codebook size. Each insertion, deletion or substitution costs one. Select a length to recompute every pair, then test your own word.</p>
+<div id="picker" class="row" aria-label="Select a codebook"></div>
+<div class="split">
+<section class="panel">
+<h2>Distance certificate</h2>
+<div class="metrics" id="metrics" aria-live="polite"></div>
+<div id="chart" class="chart"></div>
+<div class="summary" id="bound"></div>
+</section>
+<section class="panel">
+<h2>Codewords</h2>
+<p id="caption" class="quiet"></p>
+<div id="grid" class="grid"></div>
+</section></div>
+<section class="panel">
+<h2>Test a candidate</h2>
+<p class="quiet">Use 0, 1 and 2. Leading zeroes count. A new word must be far enough from every word already in the codebook.</p>
+<div class="row"><input type="text" id="candidate" autocomplete="off" spellcheck="false" aria-label="Candidate ternary word" inputmode="numeric"><button id="flip" type="button">Change first symbol</button><button id="choose" type="button">Load selected word</button></div>
+<div id="result" class="paired" aria-live="polite"></div>
+</section>
+<footer><a href="paper.pdf">Read the certificates (PDF)</a><small>Comparison: <a href="https://abrahamyeung.com/edit-codes/">Yeung’s table</a>, 5 December 2026. Larger unknown codes may exist.</small></footer>
+</main>
+<script>
+"use strict";
+const data=[{"n":7,"d":4,"old":22,"C":["0000211","0002000","0021112","0110110","0112221","0210022","0220101","0221220","1000102","1010220","1021201","1102011","1111122","1120000","1201212","1222110","2002222","2010001","2111200","2121021","2200120","2211111","2222002"]},{"n":9,"d":5,"old":26,"C":["000000111","000111000","000222222","001112112","002210021","010102201","012201122","021120202","022022211","100100022","102201010","110021102","111000000","111111222","111222111","112220220","120012200","121210012","201120011","202021120","210012121","211211100","220001001","221102210","222000222","222111111","222222000"]},{"n":11,"d":7,"old":13,"C":["00000211102","00010000221","01122220222","01222011111","02211211220","10022022001","11111022210","11121111002","12000122222","12200001000","20011112111","20111200000","21100100112","22202222110","22222100021"]},{"n":12,"d":7,"old":20,"C":["000010022101","000200011222","000221110111","011110011110","011222202001","020112202222","022121111002","100202222110","101220010000","111002221222","111011122000","111121100212","122000010112","122221122221","200002200002","200111121220","211010000221","212001121111","222110002000","222122200111","222202211020"]}], $=id=>document.getElementById(id);
+let code, selected=0;
+function compare(x,y){
+  const m=x.length,n=y.length, dp=Array.from({length:m+1},(_,i)=>Array.from({length:n+1},(_,j)=>i+j));
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)dp[i][j]=Math.min(dp[i-1][j]+1, dp[i][j-1]+1, dp[i-1][j-1]+Number(x[i-1]!==y[j-1]));
+  let a='',b='',c='',i=m,j=n;
+  while(i||j){
+    if(i&&j&&dp[i][j]===dp[i-1][j-1]+Number(x[i-1]!==y[j-1])){
+      a=x[i-1]+a;b=y[j-1]+b;c=(x[i-1]===y[j-1]?'·':'S')+c;i--;j--;
+    }else if(i&&dp[i][j]===dp[i-1][j]+1){a=x[--i]+a;b='–'+b;c='D'+c}
+    else{a='–'+a;b=y[--j]+b;c='I'+c}
+  }
+  return {d:dp[m][n],a,b,c};
+}
+function render(){
+  const x=$('candidate').value, existing=code.C.includes(x), valid=/^[012]+$/.test(x)&&x.length===code.n;
+  const tests=valid?code.C.map(y=>compare(x,y)):[];
+  const conflicts=tests.map(o=>o.d<code.d&&(!existing||o.d!==0));
+  Array.from($('grid').children).forEach((b,i)=>{
+    b.classList.toggle('clash',!!conflicts[i]);
+    b.setAttribute('aria-pressed',String(selected===i));
+    b.setAttribute('aria-label',code.C[i]+(conflicts[i]?', below threshold':''));
+  });
+  if(!valid){$('result').textContent='Enter exactly '+code.n+' symbols, using only 0, 1 and 2.';return}
+  const nearest=tests.reduce((k,t,i)=>((existing&&t.d===0)||t.d>=(tests[k]?.d??Infinity))?k:i,-1);
+  const y=code.C[nearest], t=tests[nearest], blocked=conflicts.filter(Boolean).length;
+  const marked=s=>[...s].map((ch,i)=>t.c[i]==='·'?ch:'<mark>'+ch+'</mark>').join('');
+  const title=existing?'Already in this codebook':blocked?blocked+' conflicting word'+(blocked>1?'s':''):'Compatible with every word';
+  $('result').innerHTML='<div><strong class="'+(blocked?'warn':'ok')+'">'+title+'</strong><p class="nearest">Nearest '+(existing?'other ':'')+'word: <code>'+y+'</code><br>Distance: '+t.d+'; Required: '+code.d+'</p><small>'+(existing?'The comparison skips the word itself.':blocked?'Highlighted words would violate the minimum distance.':'This candidate passes the distance test.')+'</small></div><div><div class="smalltitle">ONE MINIMUM EDIT SCRIPT</div><div class="legend">Candidate → nearest word</div><div class="aligned">'+marked(t.a)+'\n'+marked(t.c)+'\n'+marked(t.b)+'</div><div class="legend">· Match &nbsp; S Substitute &nbsp; D Delete &nbsp; I Insert</div></div>';
+}
+function choose(k){
+  code=data[k];selected=0;
+  Array.from($('picker').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));
+  let hist={},pairs=0;
+  for(let i=0;i<code.C.length;i++)for(let j=0;j<i;j++){
+    const d=compare(code.C[i],code.C[j]).d;
+    hist[d]=(hist[d]||0)+1;pairs++;
+  }
+  const min=Math.min(...Object.keys(hist).map(Number)),max=Math.max(...Object.values(hist));
+  $('metrics').innerHTML=[['Words',code.C.length],['Pairs',pairs],['Minimum',min]].map(([label,v])=>'<div><small>'+label+'</small><span>'+v+'</span></div>').join('');
+  $('chart').innerHTML='<div class="quiet">Distance / number of pairs</div>'+Object.entries(hist).map(([k,v])=>'<div class="hist"><span>'+k+'</span><div class="bar"><div style="width:'+100*v/max+'%"></div></div><span>'+v+'</span></div>').join('');
+  $('bound').innerHTML='Lower bound for <i>E</i><sub>3</sub>('+code.n+', '+code.d+')<br><strong class="numeral">'+code.old+' → '+code.C.length+'</strong><small>'+ (min>=code.d?'Every pair meets the target.':'A certificate failed.')+'</small>';
+  $('grid').replaceChildren();$('caption').textContent='Select any word to view its nearest neighbor. '+(code.n===7?'Reversing a word stays within this set.':'Reversal and shifting all symbols modulo three preserve this set.');
+  code.C.forEach((word,i)=>{
+    const b=document.createElement('button');b.type='button';b.textContent=word;
+    b.onclick=()=>{selected=i;$('candidate').value=word;render()};$('grid').append(b);
+  });
+  $('candidate').value=code.C[0];render();
+}
+data.forEach((e,k)=>{
+  const b=document.createElement('button');b.type='button';b.textContent='Length '+e.n;b.onclick=()=>choose(k);$('picker').append(b);
+});
+$('candidate').oninput=render;
+$('choose').onclick=()=>{$('candidate').value=code.C[selected];render()};
+$('flip').onclick=()=>{const x=$('candidate').value;const y=/^[012]+$/.test(x)&&x.length===code.n?x:code.C[selected];$('candidate').value=((Number(y[0])+1)%3)+y.slice(1);render()};
+choose(0);
+</script></html>

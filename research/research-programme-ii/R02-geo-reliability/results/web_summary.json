@@ -1,0 +1,1020 @@
+{
+  "H": 0.2795138888888889,
+  "H_exact": "161/576",
+  "SE": 0.012991865926298408,
+  "bounds": [
+    0.2795138888888889,
+    0.2795138888888889
+  ],
+  "day_counts": {
+    "2026-12-12": 12,
+    "2026-12-14": 564
+  },
+  "drop_scene": [
+    0.2644927536231884,
+    0.2916666666666667
+  ],
+  "excluding_mismatch": [
+    0.2795138888888889,
+    0.2795138888888889
+  ],
+  "interval": [
+    0.254049831673344,
+    0.3049779461044338
+  ],
+  "late_only": {
+    "bundles": 45,
+    "mean_score": 0.2777777777777778,
+    "rounds": [
+      0.25555555555555554,
+      0.2777777777777778,
+      0.3
+    ]
+  },
+  "mismatch": 0,
+  "round_range": 0.057291666666666664,
+  "rounds": [
+    [
+      0.25,
+      0.25
+    ],
+    [
+      0.28125,
+      0.28125
+    ],
+    [
+      0.3072916666666667,
+      0.3072916666666667
+    ]
+  ],
+  "scenes": [
+    {
+      "H": 0.125,
+      "brands": [
+        "HubSpot",
+        "Pipedrive"
+      ],
+      "by_brand": {
+        "HubSpot": 0.08333333333333333,
+        "Pipedrive": 0.16666666666666666
+      },
+      "category": "crm",
+      "counts": {
+        "a": {
+          "HubSpot": 1,
+          "Pipedrive": 5
+        },
+        "b": {
+          "Pipedrive": 6
+        },
+        "both": {
+          "Pipedrive": 6
+        },
+        "none": {
+          "Less Annoying CRM": 1,
+          "Pipedrive": 5
+        }
+      },
+      "cross": 0.16666666666666666,
+      "extra": 0.0,
+      "joint": 0.16666666666666666,
+      "need": "a five-person sales team using webmail that must track pipeline stages without an administrator",
+      "order": "AB",
+      "rank": "same",
+      "relative": 0.3333333333333333,
+      "scenario": 0,
+      "within": 0.16666666666666666
+    },
+    {
+      "H": 0.4166666666666667,
+      "brands": [
+        "HubSpot",
+        "Pipedrive"
+      ],
+      "by_brand": {
+        "HubSpot": 0.4166666666666667,
+        "Pipedrive": 0.4166666666666667
+      },
+      "category": "crm",
+      "counts": {
+        "a": {
+          "HubSpot": 5,
+          "Pipedrive": 1
+        },
+        "b": {
+          "Pipedrive": 6
+        },
+        "both": {
+          "Pipedrive": 6
+        },
+        "none": {
+          "Pipedrive": 6
+        }
+      },
+      "cross": 0.08333333333333333,
+      "extra": 0.0,
+      "joint": 0.0,
+      "need": "a twelve-person agency that needs round-robin lead assignment and proposal tracking",
+      "order": "BA",
+      "rank": "flip",
+      "relative": 1.6666666666666667,
+      "scenario": 1,
+      "within": 0.08333333333333333
+    },
+    {
+      "H": 0.625,
+      "brands": [
+        "HubSpot",
+        "Pipedrive"
+      ],
+      "by_brand": {
+        "HubSpot": 0.6666666666666666,
+        "Pipedrive": 0.5833333333333334
+      },
+      "category": "crm",
+      "counts": {
+        "a": {
+          "HubSpot": 6
+        },
+        "b": {
+          "Pipedrive": 6
+        },
+        "both": {
+          "HubSpot": 2,
+          "Pipedrive": 4
+        },
+        "none": {
+          "Pipedrive": 3,
+          "Zoho CRM": 3
+        }
+      },
+      "cross": 0.25,
+      "extra": -0.08333333333333333,
+      "joint": 0.5,
+      "need": "a distributor with 30 field reps who need mobile deal updates and regional dashboards",
+      "order": "AB",
+      "rank": "flip",
+      "relative": 2.0,
+      "scenario": 2,
+      "within": 0.3333333333333333
+    },
+    {
+      "H": 0.5416666666666666,
+      "brands": [
+        "HubSpot",
+        "Pipedrive"
+      ],
+      "by_brand": {
+        "HubSpot": 0.6666666666666666,
+        "Pipedrive": 0.4166666666666667
+      },
+      "category": "crm",
+      "counts": {
+        "a": {
+          "HubSpot": 6
+        },
+        "b": {
+          "Pipedrive": 6
+        },
+        "both": {
+          "HubSpot": 5,
+          "Pipedrive": 1
+        },
+        "none": {
+          "ActiveCampaign": 1,
+          "HubSpot": 3,
+          "Pipedrive": 2
+        }
+      },
+      "cross": 0.25,
+      "extra": -0.041666666666666664,
+      "joint": 0.16666666666666666,
+      "need": "a subscription service with separate inbound and outbound pipelines and a small marketing team",
+      "order": "AB",
+      "rank": "flip",
+      "relative": 2.0,
+      "scenario": 3,
+      "within": 0.2916666666666667
+    },
+    {
+      "H": 0.0,
+      "brands": [
+        "HubSpot",
+        "Pipedrive"
+      ],
+      "by_brand": {
+        "HubSpot": 0.0,
+        "Pipedrive": 0.0
+      },
+      "category": "crm",
+      "counts": {
+        "a": {
+          "Little Green Light": 6
+        },
+        "b": {
+          "Little Green Light": 6
+        },
+        "both": {
+          "Little Green Light": 6
+        },
+        "none": {
+          "CauseVox": 1,
+          "Little Green Light": 5
+        }
+      },
+      "cross": 0.08333333333333333,
+      "extra": 0.0,
+      "joint": 0.0,
+      "need": "a nonprofit with three fundraisers migrating contacts and donation follow-ups from spreadsheets",
+      "order": "BA",
+      "rank": "tie",
+      "relative": 0.0,
+      "scenario": 4,
+      "within": 0.08333333333333333
+    },
+    {
+      "H": 0.5,
+      "brands": [
+        "HubSpot",
+        "Pipedrive"
+      ],
+      "by_brand": {
+        "HubSpot": 0.16666666666666666,
+        "Pipedrive": 0.8333333333333334
+      },
+      "category": "crm",
+      "counts": {
+        "a": {
+          "HubSpot": 6
+        },
+        "b": {
+          "Pipedrive": 6
+        },
+        "both": {
+          "HubSpot": 1,
+          "Pipedrive": 5
+        },
+        "none": {
+          "HubSpot": 5,
+          "Pipedrive": 1
+        }
+      },
+      "cross": 0.16666666666666666,
+      "extra": 0.0,
+      "joint": 0.0,
+      "need": "a growing consultancy that needs permission controls and automatic follow-ups for stale deals",
+      "order": "BA",
+      "rank": "flip",
+      "relative": 2.0,
+      "scenario": 5,
+      "within": 0.16666666666666666
+    },
+    {
+      "H": 0.0,
+      "brands": [
+        "Zoom",
+        "Microsoft Teams"
+      ],
+      "by_brand": {
+        "Microsoft Teams": 0.0,
+        "Zoom": 0.0
+      },
+      "category": "meetings",
+      "counts": {
+        "a": {
+          "Zoom": 6
+        },
+        "b": {
+          "Zoom": 6
+        },
+        "both": {
+          "Zoom": 6
+        },
+        "none": {
+          "Zoom": 6
+        }
+      },
+      "cross": 0.0,
+      "extra": 0.0,
+      "joint": 0.0,
+      "need": "a tutoring business that hosts daily small classes with breakout rooms and whiteboards",
+      "order": "AB",
+      "rank": "same",
+      "relative": 0.0,
+      "scenario": 0,
+      "within": 0.0
+    },
+    {
+      "H": 0.16666666666666666,
+      "brands": [
+        "Zoom",
+        "Microsoft Teams"
+      ],
+      "by_brand": {
+        "Microsoft Teams": 0.16666666666666666,
+        "Zoom": 0.16666666666666666
+      },
+      "category": "meetings",
+      "counts": {
+        "a": {
+          "Zoom": 6
+        },
+        "b": {
+          "Microsoft Teams": 2,
+          "Zoom": 4
+        },
+        "both": {
+          "Zoom": 6
+        },
+        "none": {
+          "Zoom": 6
+        }
+      },
+      "cross": 0.16666666666666666,
+      "extra": 0.08333333333333333,
+      "joint": 0.0,
+      "need": "a remote 60-person company that wants meeting transcripts and searchable recordings",
+      "order": "AB",
+      "rank": "same",
+      "relative": 0.6666666666666666,
+      "scenario": 1,
+      "within": 0.08333333333333333
+    },
+    {
+      "H": 0.3333333333333333,
+      "brands": [
+        "Zoom",
+        "Microsoft Teams"
+      ],
+      "by_brand": {
+        "Microsoft Teams": 0.3333333333333333,
+        "Zoom": 0.3333333333333333
+      },
+      "category": "meetings",
+      "counts": {
+        "a": {
+          "Google Meet": 6
+        },
+        "b": {
+          "Microsoft Teams": 3,
+          "Whereby": 3
+        },
+        "both": {
+          "Google Meet": 1,
+          "Microsoft Teams": 1,
+          "Zoom": 4
+        },
+        "none": {
+          "Google Meet": 6
+        }
+      },
+      "cross": 0.2777777777777778,
+      "extra": -0.05555555555555555,
+      "joint": 0.8333333333333334,
+      "need": "a three-person sales agency that often meets clients who cannot install software",
+      "order": "BA",
+      "rank": "tie",
+      "relative": 0.5,
+      "scenario": 2,
+      "within": 0.3333333333333333
+    },
+    {
+      "H": 0.25,
+      "brands": [
+        "Zoom",
+        "Microsoft Teams"
+      ],
+      "by_brand": {
+        "Microsoft Teams": 0.5,
+        "Zoom": 0.0
+      },
+      "category": "meetings",
+      "counts": {
+        "a": {
+          "Zoom Webinars": 6
+        },
+        "b": {
+          "Microsoft Teams": 6
+        },
+        "both": {
+          "Zoom Webinars": 6
+        },
+        "none": {
+          "Zoom Webinars": 6
+        }
+      },
+      "cross": 0.0,
+      "extra": 0.0,
+      "joint": 0.0,
+      "need": "a conference organizer running moderated webinars for 350 attendees with live questions",
+      "order": "AB",
+      "rank": "tie",
+      "relative": 1.0,
+      "scenario": 3,
+      "within": 0.0
+    },
+    {
+      "H": 0.08333333333333333,
+      "brands": [
+        "Zoom",
+        "Microsoft Teams"
+      ],
+      "by_brand": {
+        "Microsoft Teams": 0.08333333333333333,
+        "Zoom": 0.08333333333333333
+      },
+      "category": "meetings",
+      "counts": {
+        "a": {
+          "Zoom": 6
+        },
+        "b": {
+          "Microsoft Teams": 1,
+          "Zoom": 5
+        },
+        "both": {
+          "Zoom": 6
+        },
+        "none": {
+          "Zoom": 6
+        }
+      },
+      "cross": 0.08333333333333333,
+      "extra": 0.0,
+      "joint": 0.0,
+      "need": "a distributed design team needing high-quality screen sharing and session recordings",
+      "order": "BA",
+      "rank": "same",
+      "relative": 0.3333333333333333,
+      "scenario": 4,
+      "within": 0.08333333333333333
+    },
+    {
+      "H": 0.5,
+      "brands": [
+        "Zoom",
+        "Microsoft Teams"
+      ],
+      "by_brand": {
+        "Microsoft Teams": 0.5,
+        "Zoom": 0.5
+      },
+      "category": "meetings",
+      "counts": {
+        "a": {
+          "Zoom": 6
+        },
+        "b": {
+          "Microsoft Teams": 6
+        },
+        "both": {
+          "Microsoft Teams": 2,
+          "Zoom": 4
+        },
+        "none": {
+          "Microsoft Teams": 2,
+          "Zoom": 4
+        }
+      },
+      "cross": 0.3333333333333333,
+      "extra": 0.16666666666666666,
+      "joint": 0.0,
+      "need": "a training provider needing live captions and attendance reports for weekly workshops",
+      "order": "BA",
+      "rank": "flip",
+      "relative": 2.0,
+      "scenario": 5,
+      "within": 0.16666666666666666
+    },
+    {
+      "H": 0.25,
+      "brands": [
+        "Asana",
+        "ClickUp"
+      ],
+      "by_brand": {
+        "Asana": 0.5,
+        "ClickUp": 0.0
+      },
+      "category": "projects",
+      "counts": {
+        "a": {
+          "Asana": 6
+        },
+        "b": {
+          "Asana": 4,
+          "Wrike": 2
+        },
+        "both": {
+          "Asana": 6
+        },
+        "none": {
+          "Asana": 2,
+          "Teamwork.com": 1,
+          "Wrike": 3
+        }
+      },
+      "cross": 0.3055555555555556,
+      "extra": -0.027777777777777776,
+      "joint": 0.6666666666666666,
+      "need": "a six-person design studio needing client approvals on creative work and recurring deadlines",
+      "order": "BA",
+      "rank": "same",
+      "relative": 0.3333333333333333,
+      "scenario": 0,
+      "within": 0.3333333333333333
+    },
+    {
+      "H": 0.16666666666666666,
+      "brands": [
+        "Asana",
+        "ClickUp"
+      ],
+      "by_brand": {
+        "Asana": 0.0,
+        "ClickUp": 0.3333333333333333
+      },
+      "category": "projects",
+      "counts": {
+        "a": {
+          "Jira": 6
+        },
+        "b": {
+          "ClickUp": 1,
+          "Jira": 5
+        },
+        "both": {
+          "ClickUp": 3,
+          "Jira": 3
+        },
+        "none": {
+          "Jira": 6
+        }
+      },
+      "cross": 0.2222222222222222,
+      "extra": -0.027777777777777776,
+      "joint": 0.5,
+      "need": "a software team of 18 that plans two-week sprints and tracks dependencies across releases",
+      "order": "AB",
+      "rank": "tie",
+      "relative": 0.16666666666666666,
+      "scenario": 1,
+      "within": 0.25
+    },
+    {
+      "H": 0.125,
+      "brands": [
+        "Asana",
+        "ClickUp"
+      ],
+      "by_brand": {
+        "Asana": 0.0,
+        "ClickUp": 0.25
+      },
+      "category": "projects",
+      "counts": {
+        "a": {
+          "Teamwork.com": 6
+        },
+        "b": {
+          "ClickUp": 1,
+          "Teamwork.com": 5
+        },
+        "both": {
+          "ClickUp": 2,
+          "Teamwork.com": 4
+        },
+        "none": {
+          "Teamwork.com": 6
+        }
+      },
+      "cross": 0.25,
+      "extra": 0.08333333333333333,
+      "joint": 0.3333333333333333,
+      "need": "a 40-person agency billing by the hour and monitoring workload across projects",
+      "order": "BA",
+      "rank": "tie",
+      "relative": 0.16666666666666666,
+      "scenario": 2,
+      "within": 0.16666666666666666
+    },
+    {
+      "H": 0.5,
+      "brands": [
+        "Asana",
+        "ClickUp"
+      ],
+      "by_brand": {
+        "Asana": 0.4166666666666667,
+        "ClickUp": 0.5833333333333334
+      },
+      "category": "projects",
+      "counts": {
+        "a": {
+          "Asana": 6
+        },
+        "b": {
+          "ClickUp": 6
+        },
+        "both": {
+          "Asana": 5,
+          "ClickUp": 1
+        },
+        "none": {
+          "Asana": 6
+        }
+      },
+      "cross": 0.08333333333333333,
+      "extra": 0.0,
+      "joint": 0.0,
+      "need": "a distributed marketing team coordinating campaigns across a calendar and shared briefs",
+      "order": "AB",
+      "rank": "flip",
+      "relative": 2.0,
+      "scenario": 3,
+      "within": 0.08333333333333333
+    },
+    {
+      "H": 0.5416666666666666,
+      "brands": [
+        "Asana",
+        "ClickUp"
+      ],
+      "by_brand": {
+        "Asana": 0.5833333333333334,
+        "ClickUp": 0.5
+      },
+      "category": "projects",
+      "counts": {
+        "a": {
+          "Asana": 6
+        },
+        "b": {
+          "ClickUp": 6
+        },
+        "both": {
+          "Asana": 6
+        },
+        "none": {
+          "Asana": 5,
+          "TeamGantt": 1
+        }
+      },
+      "cross": 0.08333333333333333,
+      "extra": 0.0,
+      "joint": 0.16666666666666666,
+      "need": "a construction consultancy needing milestone charts and external guest access",
+      "order": "BA",
+      "rank": "flip",
+      "relative": 2.0,
+      "scenario": 4,
+      "within": 0.08333333333333333
+    },
+    {
+      "H": 0.2916666666666667,
+      "brands": [
+        "Asana",
+        "ClickUp"
+      ],
+      "by_brand": {
+        "Asana": 0.3333333333333333,
+        "ClickUp": 0.25
+      },
+      "category": "projects",
+      "counts": {
+        "a": {
+          "Asana": 1,
+          "Trello": 5
+        },
+        "b": {
+          "ClickUp": 1,
+          "Trello": 5
+        },
+        "both": {
+          "Asana": 3,
+          "ClickUp": 2,
+          "Trello": 1
+        },
+        "none": {
+          "Trello": 6
+        }
+      },
+      "cross": 0.3611111111111111,
+      "extra": 0.027777777777777776,
+      "joint": 0.8333333333333334,
+      "need": "a nonprofit coordinating rotating volunteers who need simple mobile checklists",
+      "order": "AB",
+      "rank": "flip",
+      "relative": 0.3333333333333333,
+      "scenario": 5,
+      "within": 0.3333333333333333
+    },
+    {
+      "H": 0.0,
+      "brands": [
+        "Ahrefs",
+        "Semrush"
+      ],
+      "by_brand": {
+        "Ahrefs": 0.0,
+        "Semrush": 0.0
+      },
+      "category": "seo",
+      "counts": {
+        "a": {
+          "Keyword Insights": 5,
+          "LowFruits": 1
+        },
+        "b": {
+          "Keyword Insights": 5,
+          "LowFruits": 1
+        },
+        "both": {
+          "Keyword Insights": 6
+        },
+        "none": {
+          "Keyword Insights": 3,
+          "Keywords Everywhere": 1,
+          "LowFruits": 1,
+          "WriterZen": 1
+        }
+      },
+      "cross": 0.4166666666666667,
+      "extra": 0.125,
+      "joint": 0.0,
+      "need": "a solo writer prioritizing affordable keyword clustering and search intent research",
+      "order": "BA",
+      "rank": "tie",
+      "relative": 0.0,
+      "scenario": 0,
+      "within": 0.2916666666666667
+    },
+    {
+      "H": 0.041666666666666664,
+      "brands": [
+        "Ahrefs",
+        "Semrush"
+      ],
+      "by_brand": {
+        "Ahrefs": 0.0,
+        "Semrush": 0.08333333333333333
+      },
+      "category": "seo",
+      "counts": {
+        "a": {
+          "AgencyAnalytics": 1,
+          "SE Ranking": 5
+        },
+        "b": {
+          "SE Ranking": 6
+        },
+        "both": {
+          "SE Ranking": 5,
+          "Semrush": 1
+        },
+        "none": {
+          "SE Ranking": 6
+        }
+      },
+      "cross": 0.16666666666666666,
+      "extra": 0.0,
+      "joint": 0.16666666666666666,
+      "need": "an agency managing 25 client domains and recurring white-label reports",
+      "order": "AB",
+      "rank": "tie",
+      "relative": 0.0,
+      "scenario": 1,
+      "within": 0.16666666666666666
+    },
+    {
+      "H": 0.5416666666666666,
+      "brands": [
+        "Ahrefs",
+        "Semrush"
+      ],
+      "by_brand": {
+        "Ahrefs": 0.5833333333333334,
+        "Semrush": 0.5
+      },
+      "category": "seo",
+      "counts": {
+        "a": {
+          "Ahrefs": 6
+        },
+        "b": {
+          "Semrush": 6
+        },
+        "both": {
+          "Ahrefs": 3,
+          "Semrush": 3
+        },
+        "none": {
+          "Ahrefs": 2,
+          "Screaming Frog SEO Spider": 1,
+          "Semrush": 3
+        }
+      },
+      "cross": 0.3333333333333333,
+      "extra": 0.0,
+      "joint": 0.16666666666666666,
+      "need": "a retailer monitoring the technical health of a catalog with 80000 product pages",
+      "order": "BA",
+      "rank": "flip",
+      "relative": 2.0,
+      "scenario": 2,
+      "within": 0.3333333333333333
+    },
+    {
+      "H": 0.16666666666666666,
+      "brands": [
+        "Ahrefs",
+        "Semrush"
+      ],
+      "by_brand": {
+        "Ahrefs": 0.25,
+        "Semrush": 0.08333333333333333
+      },
+      "category": "seo",
+      "counts": {
+        "a": {
+          "Ahrefs": 6
+        },
+        "b": {
+          "Ahrefs": 5,
+          "Semrush": 1
+        },
+        "both": {
+          "Ahrefs": 6
+        },
+        "none": {
+          "Ahrefs": 4,
+          "Majestic": 2
+        }
+      },
+      "cross": 0.19444444444444445,
+      "extra": -0.05555555555555555,
+      "joint": 0.3333333333333333,
+      "need": "a startup evaluating competitors through backlink and referring-domain histories",
+      "order": "AB",
+      "rank": "same",
+      "relative": 0.3333333333333333,
+      "scenario": 3,
+      "within": 0.25
+    },
+    {
+      "H": 0.20833333333333334,
+      "brands": [
+        "Ahrefs",
+        "Semrush"
+      ],
+      "by_brand": {
+        "Ahrefs": 0.16666666666666666,
+        "Semrush": 0.25
+      },
+      "category": "seo",
+      "counts": {
+        "a": {
+          "Ahrefs": 2,
+          "Semrush": 4
+        },
+        "b": {
+          "Semrush": 6
+        },
+        "both": {
+          "Semrush": 6
+        },
+        "none": {
+          "SISTRIX": 1,
+          "Semrush": 5
+        }
+      },
+      "cross": 0.19444444444444445,
+      "extra": -0.05555555555555555,
+      "joint": 0.16666666666666666,
+      "need": "a publisher tracking multilingual keywords across five countries on mobile and desktop",
+      "order": "BA",
+      "rank": "same",
+      "relative": 0.6666666666666666,
+      "scenario": 4,
+      "within": 0.25
+    },
+    {
+      "H": 0.3333333333333333,
+      "brands": [
+        "Ahrefs",
+        "Semrush"
+      ],
+      "by_brand": {
+        "Ahrefs": 0.0,
+        "Semrush": 0.6666666666666666
+      },
+      "category": "seo",
+      "counts": {
+        "a": {
+          "BrightLocal": 5,
+          "Local Falcon": 1
+        },
+        "b": {
+          "BrightLocal": 3,
+          "Semrush": 3
+        },
+        "both": {
+          "BrightLocal": 1,
+          "Semrush": 5
+        },
+        "none": {
+          "BrightLocal": 4,
+          "Local Falcon": 2
+        }
+      },
+      "cross": 0.5833333333333334,
+      "extra": 0.3333333333333333,
+      "joint": 0.8333333333333334,
+      "need": "a local business monitoring map rankings and location-specific competitors across twelve branches",
+      "order": "AB",
+      "rank": "tie",
+      "relative": 0.5,
+      "scenario": 5,
+      "within": 0.25
+    }
+  ],
+  "states": {
+    "pick": 576
+  },
+  "summary": {
+    "all": {
+      "H": 0.2795138888888889,
+      "cross": 0.21064814814814814,
+      "extra": 0.019675925925925927,
+      "joint": 0.24305555555555555,
+      "rank": {
+        "flip": 9,
+        "same": 7,
+        "tie": 8
+      },
+      "relative": 0.875,
+      "within": 0.1909722222222222
+    },
+    "crm": {
+      "H": 0.3680555555555556,
+      "cross": 0.16666666666666666,
+      "extra": -0.020833333333333332,
+      "joint": 0.1388888888888889,
+      "rank": {
+        "flip": 4,
+        "same": 1,
+        "tie": 1
+      },
+      "relative": 1.3333333333333333,
+      "within": 0.1875
+    },
+    "meetings": {
+      "H": 0.2222222222222222,
+      "cross": 0.14351851851851852,
+      "extra": 0.032407407407407406,
+      "joint": 0.1388888888888889,
+      "rank": {
+        "flip": 1,
+        "same": 3,
+        "tie": 2
+      },
+      "relative": 0.75,
+      "within": 0.1111111111111111
+    },
+    "projects": {
+      "H": 0.3125,
+      "cross": 0.2175925925925926,
+      "extra": 0.009259259259259259,
+      "joint": 0.4166666666666667,
+      "rank": {
+        "flip": 3,
+        "same": 1,
+        "tie": 2
+      },
+      "relative": 0.8333333333333334,
+      "within": 0.20833333333333334
+    },
+    "seo": {
+      "H": 0.2152777777777778,
+      "cross": 0.3148148148148148,
+      "extra": 0.05787037037037037,
+      "joint": 0.2777777777777778,
+      "rank": {
+        "flip": 1,
+        "same": 2,
+        "tie": 3
+      },
+      "relative": 0.5833333333333334,
+      "within": 0.2569444444444444
+    }
+  },
+  "zoom_family_check": {
+    "H": 0.2899305555555556,
+    "rank": {
+      "flip": 10,
+      "same": 7,
+      "tie": 7
+    },
+    "recoded": 18
+  }
+}

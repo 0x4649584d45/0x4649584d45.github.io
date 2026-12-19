@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scoring a forecast from a few percentiles | Ningan Jiang</title>
+<style>
+:root{--ink:#16283e;--teal:#006b63;--paper:#f8f7f3;--rust:#a04423;--rule:#d2d9d3;--soft:#e1eee9}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:30px clamp(16px,5vw,60px) 50px}
+header,footer,.row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;align-items:center}
+header,footer{font-size:.87rem;color:var(--teal);font-weight:650}
+h1,h2,.range{font-family:Georgia,serif;font-weight:400;line-height:1.12;letter-spacing:-.025em}
+h1{font-size:clamp(2.2rem,5vw,4.5rem);margin:.5em 0 .12em}
+h2{font-size:clamp(1.65rem,4vw,2.5rem);margin:.45em 0 .3em}
+p{max-width:78ch;margin:.6em 0 1.1em}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.grid{display:grid;grid-template-columns:1fr 1.6fr;gap:30px;align-items:start}
+section,footer{padding-top:24px;margin-top:30px;border-top:1px solid var(--rule)}
+label,.tag{display:block;color:var(--teal);font-size:.87rem;font-weight:700}
+label{margin-bottom:.35rem}
+.tag{letter-spacing:.08em;text-transform:uppercase;font-size:.77rem}
+input,select{width:100%;accent-color:var(--teal);min-height:36px}
+select{font:inherit;background:white;border:1px solid #8a9b9d;border-radius:5px;padding:.48rem .6rem}
+input[type=range]{margin:.15rem 0 .65rem}
+output{font-variant-numeric:tabular-nums}
+output,.stat{font-weight:650;color:var(--ink)}
+.control{margin-top:19px}
+.surface{background:white;border:1px solid var(--rule);border-radius:12px;padding:clamp(15px,3vw,26px)}
+.range{display:block;font-size:clamp(1.42rem,3.6vw,2.32rem);color:var(--teal);font-variant-numeric:tabular-nums;margin:.24em 0}
+svg{display:block;width:100%;height:auto;margin-top:10px;overflow:visible}
+.small,small,summary{font-size:.87rem;color:#394f62}
+small{display:block;margin-top:5px}
+summary{cursor:pointer;color:var(--teal);font-weight:650;margin:12px 0}
+.verdict{padding:10px 14px;background:var(--soft);color:#004f49;border-left:4px solid var(--teal);font-weight:650;margin:.6em 0}
+.key{display:inline-block;width:1.25em;height:.25em;background:var(--teal);vertical-align:middle;margin-right:.4em}
+.rust{background:var(--rust)}
+select#target{max-width:300px}
+.chart{display:grid;gap:13px}
+.band{display:grid;grid-template-columns:7.4rem 1fr 11.6rem;gap:16px;align-items:center;font-variant-numeric:tabular-nums;font-size:.92rem}
+.track{height:22px;position:relative;background:linear-gradient(90deg,#f0f3f1 49.8%,#546579 49.8%,#546579 50.2%,#f0f3f1 50.2%)}
+.mark{position:absolute;left:var(--l);right:var(--r);top:5px;height:12px;background:var(--teal);border-radius:4px}
+.neutral{background:#577284}.historical{background:var(--rust)}
+.band span:last-child{text-align:right;white-space:nowrap}
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:16px}main{padding-top:18px}.band{grid-template-columns:1fr auto;gap:3px 8px;font-size:.82rem}.track{grid-row:2;grid-column:1/-1}.control{margin-top:12px}.surface{min-width:0}.tag{letter-spacing:.04em}.row{gap:4px 10px}section{margin-top:20px}.range{font-size:clamp(1.2rem,6vw,2rem)}}
+</style></head>
+<body><nav aria-label="Notebook" style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:12px 6px;background:#16283e;font:14px system-ui"><a style="color:white" href="../../index.html#programme-ii">← Research notebook</a><a style="color:white" href="paper.pdf">PDF</a><a style="color:white" href="https://github.com/0x4649584d45/ai-research-notebook/tree/main/research-programme-ii/R01-solar-forecast">Code and evidence ↗</a></nav><main>
+<header><span>AI Research Notebook &nbsp; / &nbsp; Solar power</span><a href="paper.pdf">Working paper ↗</a></header>
+<h1>Scoring a forecast from a few percentiles</h1>
+<p>Two forecasts can report the same median and still rank differently. Choose the published percentiles, then change the hidden distribution without changing those reports. A lower continuous ranked probability score (CRPS) is better.</p>
+<section class="grid" aria-label="Synthetic forecast controls and chart">
+<div>
+<label for="profile">Synthetic forecast</label>
+<select id="profile"><option value="cap">Output at capacity</option><option value="spread">Variable daylight</option><option value="night">Zero output</option></select>
+<div class="control"><label for="grid">Disclosed percentiles</label>
+<select id="grid"><option value="one">One percentile</option><option value="equal5">Five equally spaced</option><option value="width5">Five trained</option><option value="width9">Nine trained</option><option value="all">All 99</option></select></div>
+<div id="one" class="control"><div class="row"><label for="level">Percentile</label><output for="level" id="p"></output></div><input type="range" min="1" max="99" value="50" id="level"></div>
+<div class="row control"><label for="yield">Realized output</label><output id="y" for="yield"></output></div><input type="range" min="0" max="100" value="50" id="yield">
+<div class="row"><label for="mix">Mix toward high loss</label><output id="weight" for="mix"></output></div><input type="range" min="0" max="100" value="35" id="mix">
+<small id="levels"></small>
+<details><summary>How the curve is constructed</summary><p class="small">The curve mixes two valid cumulative distributions that approach the low and high losses. Whenever a reported upper level must be avoided, it steps back by 1% of that cell’s probability gap. The mixing percentage is not a score percentile.</p></details>
+</div>
+<div class="surface">
+<div class="tag">Compatible CRPS; normalized output</div>
+<div id="range" class="range" aria-live="polite"></div>
+<small id="endpoints"></small>
+<svg id="cdf" viewBox="0 0 466 252" role="img" aria-label="Compatible cumulative distribution and reference step"></svg>
+<div class="row small"><span><i class="key"></i>Forecast CDF</span><span><i class="key rust"></i>Observed step</span></div>
+<p class="small">Current loss <output id="score"></output> &nbsp; / &nbsp; Comparator <output id="ref"></output></p>
+<div id="verdict" class="verdict" aria-live="polite"></div>
+<small id="now"></small>
+</div>
+</section>
+<section>
+<div class="tag">Archive evidence; 64,416 site-hours</div>
+<h2>Changing the target can change the winner</h2>
+<p>These are actual comparisons from the simulated Texas archive. Negative differences favor the day-ahead forecast (P); positive differences favor rolling history (H). A bar crossing zero admits both rankings.</p>
+<div class="surface">
+<div class="row"><label for="target">Verification target</label><select id="target"><option value="point">Timestamp reading</option><option value="hourly">Forward hour mean</option></select></div>
+<p class="small">Mean CRPS difference (P − H) &nbsp;; &nbsp; Scale −0.07 to +0.07</p>
+<div class="chart" id="bands"></div>
+<div id="conclusion" class="verdict" aria-live="polite"></div>
+<small>Minimum budgets use the best possible shared grid of whole percentiles in hindsight. Trained grids are selected on earlier outcomes only. History uses the same target definition as the reference.</small>
+</div>
+</section>
+<footer><span>Derived from <a href="https://doi.org/10.25984/1891136">Sergi et al., NREL (2022)</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Normalized and aggregated.</span><a href="https://github.com/0x4649584d45/ai-research-notebook/tree/main/research-programme-ii/R01-solar-forecast">Methods &amp; code</a></footer>
+</main><script>
+const archive={"point":{"99_all":[0.006861737588410649,0.011931788791526262],"5_equal":[-0.057516518448527156,0.062080290074629826],"5_width":[-0.038921862698453685,0.047942130037483176],"9_equal":[-0.024836953946084026,0.037260724034373076],"9_width":[-0.01619705372462537,0.030933563881132817]},"hourly":{"99_all":[-0.009608910875607297,-0.005079059664014167],"5_equal":[-0.06751336916718241,0.044022751416859136],"5_width":[-0.05188577985866346,0.02944912492515877],"9_equal":[-0.03753232447450674,0.019498949662575527],"9_width":[-0.031015280907899057,0.013088266262575468]}};
+const $=id=>document.getElementById(id), fmt=x=>(x/1e6).toFixed(6);
+const defaults={equal5:[17,33,50,67,83],width5:[7,27,47,69,96],width9:[4,14,24,34,44,55,67,83,98],all:Array.from({length:99},(_,i)=>i+1)};
+const x=v=>41+v*4, z=v=>216-v*1.92;
+function show(){
+ const choice=$("grid").value, p=+$("level").value, y=+$("yield").value, w=+$("mix").value/100, profile=$("profile").value;
+ $("one").hidden=choice!=="one";$("p").textContent=p;$("y").textContent=y+"%";$("weight").textContent=Math.round(w*100)+"%";
+ const levels=choice==="one"?[p]:defaults[choice], q=levels.map(v=>profile==="cap"?100:profile==="night"?0:Math.max(0,Math.min(100,Math.round((v-18)*1.3))));
+ const ps=[0,...levels,100], xs=[0,...q,100];
+ $("levels").textContent=choice==="all"?"Disclosed: every integer percentile from 1 through 99.":"Percentile → output: "+levels.map((a,i)=>a+" → "+q[i]+"%").join("; ")+".";
+ let lo=0,hi=0,la=true,ha=true,path="M41 216",value=0,shades="";
+ for(let j=0;j<ps.length-1;j++){
+   const a=ps[j],b=ps[j+1],s=xs[j],t=xs[j+1],l=Math.max(0,Math.min(t,y)-s),r=t-s-l;
+   if(s===t)continue;
+   const L=l*a*a+r*(100-b)**2, A=l*(b*b-a*a), B=r*((100-a)**2-(100-b)**2);
+   lo+=L;hi+=L+Math.max(A,B);
+   if(b<100&&r>0)la=false;if(b<100&&A>B)ha=false;
+   const cap=b===100?100:b-(b-a)*.01, high=A>B?cap:a;
+   for(const [length,begin,low,obs] of [[l,s,a,0],[r,s+l,cap,100]]){
+      if(length<=0)continue;
+      const c=low*(1-w)+w*high;
+      path+=" V"+z(c)+" H"+x(begin+length);
+      value+=length*(c-obs)**2;
+      shades+='<rect x="'+x(begin)+'" y="'+Math.min(z(c),z(obs))+'" width="'+(4*length)+'" height="'+Math.abs(z(c)-z(obs))+'" fill="#e1eee9"/>';
+   }
+ }
+ path+=" V24";
+ const ref=Math.abs(75-y)*1e4;
+ $("range").textContent=(la?"[":"(")+fmt(lo)+", "+fmt(hi)+(ha?"]":")");
+ $("endpoints").textContent=la&&ha?"Both endpoints can be attained.":(!la&&!ha?"Both endpoints are limits.":(la?"The upper":"The lower")+" endpoint is a limit only.");
+ const isWin=hi<ref||(hi===ref&&!ha), isLoss=lo>ref||(lo===ref&&!la);
+ $("verdict").textContent=isWin?"Every completion wins.":isLoss?"Every completion loses.":lo<ref&&hi>ref?"Both rankings are possible.":lo===hi?"A tie is forced.":lo===ref?"Win impossible; a tie is possible.":"Loss impossible; a tie is possible.";
+ $("score").textContent=fmt(value);$("ref").textContent=fmt(ref);
+ $("now").textContent="This curve "+(Math.abs(value-ref)<1e-7?"ties":value<ref?"beats":"loses to")+" a fixed forecast of 75% output. The shaded gaps enter CRPS after squaring their vertical height.";
+ let lines="";
+ for(let i=0;i<=100;i+=25){
+   lines+='<path d="M41 '+z(i)+'H441" stroke="#d2d9d3"/><text x="32" y="'+(z(i)+5)+'" text-anchor="end">'+i+'</text><text x="'+x(i)+'" y="238" text-anchor="middle">'+i+'%</text>';
+ }
+ $("cdf").innerHTML='<g fill="#394f62" font-size="14">'+shades+lines+'<text x="41" y="15">Cumulative probability (%)</text></g><path d="M41 216 H'+x(y)+' V24 H441" fill="none" stroke="#a04423" stroke-width="3" stroke-dasharray="6 4"/><path d="'+path+'" fill="none" stroke="#006b63" stroke-width="3.5"/>';
+}
+function compare(){
+ const key=$("target").value;
+ const signed=v=>(v>0?"+":"−")+Math.abs(v).toFixed(5);
+ $("bands").innerHTML=["5_equal","5_width","9_equal","9_width","99_all"].map((name,i)=>{
+   const [a,b]=archive[key][name], label=["5; equal","5; trained","9; equal","9; trained","All 99"][i];
+   return '<div class="band"><span>'+label+'</span><div class="track"><div class="mark '+(a>0?"historical":b>0?"neutral":"")+'" style="--l:'+(50+50*a/.07)+'%;--r:'+(50-50*b/.07)+'%"></div></div><span>'+signed(a)+' to '+signed(b)+'</span></div>';
+ }).join("");
+ $("conclusion").textContent=key==="point"?"History wins with all 99 levels. At least 23 shared percentiles are needed.":"Day-ahead wins with all 99 levels. At least 25 shared percentiles are needed.";
+}
+for(const id of ["grid","profile","level","yield","mix"])$(id).addEventListener("input",show);
+$("target").addEventListener("input",compare);show();compare();
+</script></body></html>

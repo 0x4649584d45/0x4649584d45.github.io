@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>水上的一堂课 · 上海华东大学</title>
+<style>
+*{box-sizing:border-box}body,html{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:#11292c;color:#fff6df;font:14px/1.6 "Microsoft Yahei","PingFang SC",sans-serif;user-select:none;--f:22px;--g:clamp(20px,3vw,52px);--glass:rgba(14,33,34,.73)}
+body:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(#061d2166,transparent 25%,transparent 67%,#081d22a8)}
+canvas,#still{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:grab;touch-action:none;outline:none;object-fit:cover}canvas:active{cursor:grabbing}button,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button{border:0;background:none;padding:0 13px;white-space:nowrap;min-height:40px;transition:background .2s}button:hover,button:focus-visible,a:focus-visible{background:#ffffff25;outline:none}button:focus-visible{box-shadow:inset 0 0 0 1px currentColor}button[aria-pressed=true]{color:#193838;background:#f7e9c9}.glass{border:1px solid #f4e2b74a;border-radius:4px;background:var(--glass);backdrop-filter:blur(13px);overflow:hidden;display:flex;align-items:center}header,footer,aside,#help,#stick{position:absolute;z-index:5}header{top:24px;left:var(--g);display:flex;gap:30px;align-items:center}h1,h2,p{margin:0}h1,h2{font:normal var(--f)/1.4 'STSong','Songti SC','SimSun',serif;letter-spacing:.16em;text-shadow:0 1px 12px #001c22}small{font-size:10px;letter-spacing:.22em}section{display:flex;gap:8px}aside{top:100px;left:var(--g);max-width:320px;padding:14px 19px;color:#193838;background:#f5efdaed;border-left:2px solid #bd582c;line-height:1.75;font-size:13px}aside b{display:block;font-family:serif;font-size:16px;letter-spacing:.08em}aside a{display:inline-block;margin-top:8px;font-size:12px;text-underline-offset:3px}
+footer{display:flex;align-items:end;bottom:calc(26px + env(safe-area-inset-bottom));left:var(--g);right:var(--g);gap:24px;justify-content:space-between}#hint{display:block;font-size:12px;color:#f3ecdfd9;margin-top:6px;text-shadow:0 1px 3px #0008}#name{font:normal var(--f) 'STSong','Songti SC','SimSun',serif;letter-spacing:.15em}#num{font-family:Georgia,serif;color:#ffd498;font-size:16px;margin-right:10px}#list button{padding:0 clamp(9px,1vw,17px);font-size:13px}#strip{display:flex;gap:8px;align-items:center}#hide{min-width:40px;padding:0 9px}#help{bottom:20px;right:var(--g);display:none;opacity:.55}#help:hover,#help:focus-visible{opacity:1}
+#stick{touch-action:none;display:none;bottom:132px;left:var(--g);width:95px;height:95px;border:1px solid #fff7;border-radius:50%;background:#08252755}
+#stick i{position:absolute;background:#fff9dbb3;border-radius:50%;width:34px;height:34px;top:30px;left:30px}#stick span{position:absolute;top:-25px;font-size:11px;left:24px;text-shadow:0 1px 3px #000}
+body.quiet :is(header,footer,aside,#stick),body.quiet:before,[hidden]{display:none!important}body.quiet:not(.clean) #help{display:flex}
+@media(max-width:1020px){footer{flex-wrap:wrap;gap:12px}#strip{justify-content:space-between;width:100%}}
+@media(pointer:coarse){#stick{display:block}}
+@media(max-width:680px){body{--g:14px;--f:18px;font-size:12px}header{top:18px;gap:10px;flex-wrap:wrap;max-width:calc(100% - 96px)}small{font-size:9px;letter-spacing:.08em}button{padding:0 9px;min-height:36px}#list{flex:1}#list button{flex:1;padding:0 4px;font-size:11px}#strip{gap:4px}footer{bottom:calc(12px + env(safe-area-inset-bottom))}#hint{font-size:11px}aside{top:116px;max-width:calc(100% - 84px);font-size:12px}#hide{min-width:32px;padding:0 5px}#stick{bottom:120px}}
+@media(max-height:490px){body{--g:15px;--f:17px;font-size:12px}footer{bottom:12px}header{top:11px}aside{top:70px;left:auto;right:14px;font-size:12px;width:295px}#stick{bottom:95px;transform:scale(.8)}#hint{display:none}button{min-height:34px}}
+button{transition:none}body.archive:before{background:linear-gradient(#071e24af,transparent 24%,transparent 62%,#081d22bf)}body.archive h1,body.archive small{text-shadow:0 1px 5px #04131c}#hint,footer>div:first-child{text-shadow:0 1px 4px #041621}
+@media(max-width:360px){#list button{padding:0 2px;font-size:10px}#play{padding:0 7px}#hide{min-width:28px}aside{max-width:calc(100% - 26px);line-height:1.52}}
+</style>
+</head><body>
+<header><div><h1>上海华东大学</h1><small>1946 — 1948　未建成方案</small></div><section class="glass"><button id="art" aria-pressed="true">黄昏想象</button><button id="doc" aria-pressed="false">档案线索</button></section></header>
+<aside hidden><b>图纸里的校园</b><p id="finding"></p><p style="margin-top:6px;font-size:12px">据档案描述重新构图，尺度与布局为推演。</p><a href="https://www.mplus.org.hk/sc/magazine/unearthing-i-m-peis-unbuilt-projects/" target="_blank" rel="noopener">M+　查看文献与原图 ↗</a></aside>
+<footer><div><span id="num">01 / 06</span><span id="name" aria-live="polite">水院</span><span id="hint"></span></div><div id="strip"><div class="glass" id="list"></div><div class="glass"><button id="play" title="空格键">Ⅱ 暂停</button><button id="hide" title="隐藏界面 H" aria-label="隐藏界面"><svg width="17" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor"><path d="M1 6V1h5m6 0h5v5m0 4v5h-5m-6 0H1v-5"/></svg></button></div></div></footer>
+<div id="stick"><span>推杆移动</span><i></i></div><div id="help" class="glass"><button>显示界面</button></div>
+<script src="three.min.js"></script>
+<script src="world.js"></script>
+<script src="walk.js"></script>
+</body></html>

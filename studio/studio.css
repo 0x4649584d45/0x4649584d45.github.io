@@ -1,0 +1,12 @@
+article{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:30px 5%}
+.view,main img,video{display:block;width:100%;height:auto}main img,video{border-radius:5px}
+video{background:#132325}.wide{grid-column:1/-1}.view .switch{margin-top:12px}
+.links span,.credits{color:var(--muted);font-weight:400}
+#cars,.credits{padding:40px 0;border-top:1px solid var(--border)}
+#cars p,.credits p{max-width:70ch}#cars details p{margin-bottom:10px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin:28px 0}
+.pair figure{padding:0;margin:0}.pair figcaption{margin-top:15px;font-size:20px}
+.pair p{font:17px/1.56 "Segoe UI",Arial,sans-serif;margin:6px 0 0}
+.pair video{aspect-ratio:1.6;object-fit:contain}
+@media(max-width:760px){.view,.wide{margin-top:22px}.pair{grid-template-columns:1fr}#cars,.credits{padding:29px 0}}
+@media(max-width:360px){header nav{gap:10px}header{gap:8px}}

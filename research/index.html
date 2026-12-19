@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>AI Research Notebook by Ningan Jiang</title>
-  <meta name="description" content="Six working papers on finite geometry, graph spectra, learning, reasoning and economic theory, with manuscripts and reproducible checks.">
+  <meta name="description" content="Twelve working papers with interactive examples, manuscripts, code and reproducible checks.">
   <link rel="icon" href="../nj.png">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -20,7 +20,7 @@
       <div class="mast"><div>
       <h1 id="notebook-title">AI Research Notebook</h1>
       <p class="lead">I started this project to see how far AI could take a research problem on its own. I chose the directions and asked for results that readers could reproduce.</p>
-      <a class="browse" href="#mathematics">Six working papers</a></div>
+      <a class="browse" href="#programme-ii">Browse all twelve working papers</a></div>
       <section id="trade-lab" aria-labelledby="trade-title">
         <h2 id="trade-title">Gains from trade</h2>
         <p>A coin decides whether the buyer or the seller proposes a price. Move the slider to see how the odds affect the minimum share of gains from efficient trade.</p>
@@ -44,10 +44,50 @@
     <div class="notebook-layout">
       <aside aria-label="Notebook index">
         <nav class="contents" aria-label="Research topics"><span class="contents-title">In this notebook</span>
+          <a href="#programme-ii">Second collection</a>
           <a href="#mathematics">Mathematics</a><a href="#ai-theory">AI &amp; learning theory</a><a href="#economics">Economics &amp; allocation</a>
         </nav>
       </aside>
       <div class="collections">
+        <section class="collection" id="programme-ii" aria-labelledby="latest-title">
+          <h2 id="latest-title">Second collection</h2>
+          <article id="R04-last-mile-routing">
+            <p class="field">Delivery routing</p>
+            <h3>Returning to a delivery zone</h3>
+            <p>A driver leaves a neighbourhood to make a delivery elsewhere, then comes back. Allowing one return gave drivers more leeway on 4.81% of 50,116 feasible twelve-stop routes. Over a two-hour delay window, the average gain across all routes was ten seconds of extra time to start.</p>
+            <div class="paper-links"><a href="research-programme-ii/R04-last-mile-routing/demo.html">Move the start time</a><a href="research-programme-ii/R04-last-mile-routing/paper.pdf">Paper <small>PDF</small></a><a href="https://github.com/0x4649584d45/ai-research-notebook/tree/main/research-programme-ii/R04-last-mile-routing">Project &amp; code</a><a lang="zh-CN" href="https://github.com/0x4649584d45/ai-research-notebook/blob/main/research-programme-ii/R04-last-mile-routing/READING.zh-CN.md">中文精读</a></div>
+          </article>
+          <article id="R02-geo-reliability">
+            <p class="field">AI evaluation</p>
+            <h3>Brand rankings across 21 software markets</h3>
+            <p>Changing the mix of prompts could unseat 16 market leaders if each market got its own mix. With one mix for all markets, at most 12 lost the lead. A separate experiment compares 576 AI responses to simulated buyers who varied which brands they mentioned.</p>
+            <div class="paper-links"><a href="research-programme-ii/R02-geo-reliability/demo.html">Compare prompt mixes</a><a href="research-programme-ii/R02-geo-reliability/paper.pdf">Paper <small>PDF</small></a><a href="https://github.com/0x4649584d45/ai-research-notebook/tree/main/research-programme-ii/R02-geo-reliability">Project &amp; code</a><a lang="zh-CN" href="https://github.com/0x4649584d45/ai-research-notebook/blob/main/research-programme-ii/R02-geo-reliability/READING.zh-CN.md">中文精读</a></div>
+          </article>
+          <article id="R01-solar-forecast">
+            <p class="field">Solar energy</p>
+            <h3>Scoring a forecast from a few percentiles</h3>
+            <p>Two forecasts can agree on the median and disagree about the risk of low output. Across 64,416 site-hours held out for testing, even the best shared set of nine integer percentiles left the overall ranking of two forecasts unresolved.</p>
+            <div class="paper-links"><a href="research-programme-ii/R01-solar-forecast/demo.html">Change the percentiles</a><a href="research-programme-ii/R01-solar-forecast/paper.pdf">Paper <small>PDF</small></a><a href="https://github.com/0x4649584d45/ai-research-notebook/tree/main/research-programme-ii/R01-solar-forecast">Project &amp; code</a><a lang="zh-CN" href="https://github.com/0x4649584d45/ai-research-notebook/blob/main/research-programme-ii/R01-solar-forecast/READING.zh-CN.md">中文精读</a></div>
+          </article>
+          <article id="R06-ml-evaluation">
+            <p class="field">Machine learning</p>
+            <h3>The cost of changing a model ranking</h3>
+            <p>When a model cannot run on a dataset, a backup predictor fills in. In this TabArena comparison, all 16 feasible policies at twice the baseline budget favoured TabICL over TabPFNv2. The demo shows which resource has to increase to reverse the result.</p>
+            <div class="paper-links"><a href="research-programme-ii/R06-ml-evaluation/demo.html">Adjust the budget</a><a href="research-programme-ii/R06-ml-evaluation/paper.pdf">Paper <small>PDF</small></a><a href="https://github.com/0x4649584d45/ai-research-notebook/tree/main/research-programme-ii/R06-ml-evaluation">Project &amp; code</a><a lang="zh-CN" href="https://github.com/0x4649584d45/ai-research-notebook/blob/main/research-programme-ii/R06-ml-evaluation/READING.zh-CN.md">中文精读</a></div>
+          </article>
+          <article id="R03-finite-scheduling">
+            <p class="field">Scheduling</p>
+            <h3>Two visits per task</h3>
+            <p>Each task needs two time slots. Its deadline limits both the wait for the first visit and the gap before the second. With at most three distinct deadlines, a schedule always exists when the sum of their reciprocals, counted once per task, is at most one.</p>
+            <div class="paper-links"><a href="research-programme-ii/R03-finite-scheduling/demo.html">Build a schedule</a><a href="research-programme-ii/R03-finite-scheduling/paper.pdf">Paper <small>PDF</small></a><a href="https://github.com/0x4649584d45/ai-research-notebook/tree/main/research-programme-ii/R03-finite-scheduling">Project &amp; code</a><a lang="zh-CN" href="https://github.com/0x4649584d45/ai-research-notebook/blob/main/research-programme-ii/R03-finite-scheduling/READING.zh-CN.md">中文精读</a></div>
+          </article>
+          <article id="R05-edit-codes">
+            <p class="field">Coding theory</p>
+            <h3>Distances between ternary words</h3>
+            <p>Count one step for each insertion, deletion or substitution. Four constructions raise the known lower bounds for codebook size at lengths 7, 9, 11 and 12. The interactive check measures the distance between every pair of words.</p>
+            <div class="paper-links"><a href="research-programme-ii/R05-edit-codes/demo.html">Check a word</a><a href="research-programme-ii/R05-edit-codes/paper.pdf">Paper <small>PDF</small></a><a href="https://github.com/0x4649584d45/ai-research-notebook/tree/main/research-programme-ii/R05-edit-codes">Project &amp; code</a><a lang="zh-CN" href="https://github.com/0x4649584d45/ai-research-notebook/blob/main/research-programme-ii/R05-edit-codes/READING.zh-CN.md">中文精读</a></div>
+          </article>
+        </section>
         <section class="collection" id="mathematics" aria-labelledby="mathematics-title">
           <h2 id="mathematics-title">Mathematics</h2>
           <article id="math-cap" aria-labelledby="math-cap-title">
@@ -96,7 +136,7 @@
       </div>
     </div>
   </main>
-  <footer><p class="origin"><strong>An earlier reproduction.</strong> Before the six working papers, the project replayed a <a href="https://github.com/google-deepmind/funsearch/tree/cc53f274237d7ab05c19df939edbc1f9616a7c19/cap_set">published FunSearch rule</a>. It regenerated the same 512 points from 6,561 candidates and checked all point pairs. That test reproduced the construction from the released rule; the rule itself came from the original study.</p><a href="../">← Back to portfolio</a></footer>
+  <footer><p class="origin"><strong>An earlier reproduction.</strong> Before the first six working papers, the project replayed a <a href="https://github.com/google-deepmind/funsearch/tree/cc53f274237d7ab05c19df939edbc1f9616a7c19/cap_set">published FunSearch rule</a>. It regenerated the same 512 points from 6,561 candidates and checked all point pairs. That test reproduced the construction from the released rule; the rule itself came from the original study.</p><a href="../">← Back to portfolio</a></footer>
 </div>
 <script src="trade.js"></script>
 </body>

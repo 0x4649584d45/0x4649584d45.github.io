@@ -1,0 +1,16 @@
+.manifest{border-radius:7px;background:#103f3e;color:#f5fff9;padding:24px 32px}
+.manifest .line{color:#cae1d9;font-variant-numeric:tabular-nums}.manifest button{border-color:#88b8aa}
+.manifest h2{margin:4px 0 6px}.pieces{display:grid;grid-template-columns:repeat(14,1fr);gap:7px;margin:24px 0 14px}
+.pieces i{background:#436764;border:1px solid #7d9e94;border-radius:3px;height:28px}.pieces .released{background:#ffd186}.pieces .received{background:#94e8c9}
+#numbers{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:16px}#numbers b:before{content:"";display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:2px;background:#7d9e94}#numbers b:first-child:before{background:#94e8c9}#numbers b:nth-child(2):before{background:#ffd186}
+.desk{display:grid;grid-template-columns:1.1fr 1fr;gap:8%;padding:34px 0 40px}
+#hint,#context,#log{color:var(--muted);max-width:71ch}#log{padding-left:1.4em;margin:0}#log li{padding-left:6px;margin:0 0 8px}
+#checks,label#amount{margin-top:14px}label:not([hidden]){display:flex;align-items:center;gap:12px;min-height:37px;cursor:pointer}label input{width:20px;accent-color:var(--accent)}
+#count{width:5em;padding:6px 10px;height:42px;font:inherit;border:1px solid #627c75;border-radius:4px;cursor:text}
+button{min-height:40px;font-size:16px;color:var(--accent);border-color:#9db6af}#reset{color:inherit;font-size:15px}
+#next{background:var(--accent);color:white;border-color:transparent;padding:10px 18px}#next:disabled{opacity:.5;cursor:default}
+#screens{border-top:1px solid var(--border);padding:36px 0}
+.shots{display:grid;grid-template-columns:3.3fr 1fr;gap:15px;margin-top:25px}.shots img{width:100%;height:auto;border:1px solid var(--border)}
+@media(max-width:760px){.desk{grid-template-columns:1fr;gap:30px}.manifest{padding:16px}.manifest h2{margin-top:10px}.pieces{grid-template-columns:repeat(7,1fr);gap:5px;margin-top:15px}#numbers{gap:6px 13px}.shots{grid-template-columns:1fr}.shots a+a{width:min(78%,310px);margin:auto}.desk button{min-height:44px}}
+
+@media(min-width:761px){#background{padding-bottom:30px}.desk{padding-top:26px}.manifest{padding-block:20px}.desk h2{margin-bottom:10px}#checks{margin-top:7px}}

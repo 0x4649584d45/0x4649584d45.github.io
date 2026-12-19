@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two visits per task | Ningan Jiang</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f8f7f3;color:#16283e;font:16px/1.55 system-ui,sans-serif}main{width:min(1080px,92vw);margin:auto;padding:32px 0 56px}header{display:flex;justify-content:space-between;gap:16px;align-items:center;color:#006b63;font-size:.83rem;font-weight:650;letter-spacing:.04em}h1,h2{font-family:Georgia,serif;line-height:1.12;font-weight:normal;margin:0}h1{font-size:clamp(2.25rem,5.2vw,4.1rem);margin:36px 0 14px;letter-spacing:-.03em}h2{font-size:1.65rem;margin-bottom:14px}p{margin:0 0 16px}.intro{max-width:770px;font-size:1.1rem;color:#425565}.panel{background:white;border:1px solid #d9e1db;border-radius:16px;padding:clamp(15px,3vw,28px);min-width:0}.split{display:grid;grid-template-columns:minmax(290px,2fr) minmax(0,3fr);gap:18px;margin:22px 0}button,input,select{font:inherit;color:inherit}button,select,input[type=number],input[type=text]{border:1px solid #b0c2bf;border-radius:7px;background:#fff;padding:8px 12px;min-height:43px;max-width:100%}button,select{cursor:pointer}button:hover{background:#eaf3ef;border-color:#006b63}button[aria-pressed=true],.fill{background:#006b63;color:#fff;border-color:#006b63}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b95116;outline-offset:3px}button.fill:hover{background:#00514a}input[type=range]{width:100%;margin:0;accent-color:#006b63}a{color:#006b63;text-underline-offset:.2em}small,.quiet{color:#49606b;font-size:.9rem;line-height:1.45}.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.summary{border-top:1px solid #dae4de;padding-top:14px;margin-top:18px}.ok{color:#006b63}.warn{color:#a03912}strong,b{font-weight:650}code,.digits{font-family:Consolas,monospace;font-variant-numeric:tabular-nums}.tag{background:#e2f0eb;padding:3px 9px;border-radius:6px;color:#005c55;font-size:.85rem}.numeral{font:2.2rem Georgia,serif;display:block;color:#006b63;overflow-wrap:anywhere;margin-bottom:6px}footer{margin-top:25px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:14px}footer small{max-width:580px}@media(max-width:780px){.split{grid-template-columns:1fr}header{font-size:.75rem}main{padding-top:20px}h1{margin-top:24px}}@media(max-width:390px){main{width:94vw}.panel{padding:13px}button,select{padding:8px}header{align-items:start;flex-wrap:wrap;gap:3px}}
+.fields{display:grid;grid-template-columns:1fr 80px;gap:15px 12px;align-items:end}.fields label{display:block;min-width:0}.fields input[type=number]{width:100%}.fields output{float:right;font-weight:bold}.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(47px,1fr));gap:6px}.slots button{padding:5px 0;border-width:1px;min-height:62px;font-size:1rem;font-weight:650}.slots button small{display:block;font-size:.72rem;font-weight:400;color:inherit;opacity:.92}.slots .c0{background:#dceee6;color:#00544d;border-color:#bdd7ce}.slots .c1{background:#e3edf7;color:#224769;border-color:#c1d3df}.slots .c2{background:#faeedb;color:#744914;border-color:#ead4b5}.slots button[aria-pressed=true]{background:#16283e;color:#fff;border-color:#16283e}.pair{padding:13px 0 0;margin-top:14px;border-top:1px solid #d9e1db}.pair strong{font-size:1.12rem}.pair p{margin:6px 0 0}.slots:empty,.pair:empty{display:none}details{margin-top:20px}summary{cursor:pointer;color:#006b63;font-weight:650}details p{margin:10px 0 0}.cuts{overflow-wrap:anywhere}
+</style>
+<nav aria-label="Notebook" style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:12px 6px;background:#16283e;font:14px system-ui"><a style="color:white" href="../../index.html#programme-ii">← Research notebook</a><a style="color:white" href="paper.pdf">PDF</a><a style="color:white" href="https://github.com/0x4649584d45/ai-research-notebook/tree/main/research-programme-ii/R03-finite-scheduling">Code and evidence ↗</a></nav><main>
+<header><span>AI Research Notebook</span><span>R03 &nbsp; / &nbsp; Scheduling</span></header>
+<h1>Two visits per task</h1>
+<p class="intro">Every task must start by its deadline and return within the same number of slots. With at most three distinct deadlines, a density of one or less always suffices.</p>
+<div class="row" id="presets"><button type="button">Ordered rule fails</button><button type="button">Exactly one</button><button type="button">Above one</button></div>
+<div class="split">
+<section class="panel">
+<h2>Set the workload</h2>
+<p class="quiet">Move the deadlines or edit the number of tasks. Equal deadlines merge into one class.</p>
+<div class="fields" id="inputs"></div>
+<div class="summary" id="summary" aria-live="polite"></div>
+</section>
+<section class="panel">
+<h2>Visit sequence</h2>
+<p class="quiet" id="help">Each tile shows a slot number above its task ID. Select a tile to inspect both visits.</p>
+<div class="slots" id="slots" aria-label="Ordered list of visits"></div>
+<div class="pair" id="pair" aria-live="polite"></div>
+</section></div>
+<section class="panel" id="compare">
+<h2>Why the matching rule matters</h2>
+<p id="ordered" aria-live="polite"></p>
+<details><summary>Inspect the interval construction</summary>
+<p>For a task with deadline <i>d</i>, a cut <i>q</i> creates two windows: [<i>q</i>, <i>d</i>] and [1, <i>d + q</i>]. Either visit may come first. The shortest classes use evenly spaced cuts, and the longest class adjusts its cuts to keep every interval feasible. Jobs run by earliest available deadline.</p>
+<p class="digits cuts" id="cuts"></p></details>
+</section>
+<footer><a href="paper.pdf">Read the proof (PDF)</a><small>Slots start at one. A task has no obligation after its second visit.</small></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), sets=[[[7,2],[9,1],[10,6]],[[2,1],[3,1],[6,1]],[[2,1],[2,1],[5,1]]];
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+for(let i=0;i<3;i++){
+  $('inputs').insertAdjacentHTML("beforeend",'<label>Deadline '+(i+1)+' <output id="v'+i+'"></output><input aria-label="Deadline '+(i+1)+'" type="range" id="d'+i+'" min="1" max="50"></label><label>Tasks<input type="number" id="m'+i+'" aria-label="Tasks in class '+(i+1)+'" min="0" max="20" step="1"></label>');
+}
+function assemble(ds){
+  const z=ds.at(-1),h=ds.filter(d=>d===z).length,n=ds.length;
+  const short=[...new Set(ds)].slice(0,-1).map(x=>[x,ds.filter(d=>d===x).length]);
+  let q=[];
+  if(!short.length)q=ds.map((_,i)=>i+1);
+  else{
+    for(const [d,m] of short) for(let i=1;i<=m;i++) q.push(Math.floor((i*d-1)/m));
+    let count=0;
+    for(let a=2;a<=z+1;a++){
+      let F=short.reduce((t,[d,m])=>t+Math.min(m,Math.floor(a*m/d)),0);
+      const end=Math.max(count,a-1-(z-n)-F);
+      while(count<end){q.push(a-1);count++}
+    }
+    if(count!==h)throw new Error("Invalid reservoir");
+  }
+  const jobs=ds.flatMap((d,i)=>[[q[i],d,i],[1,d+q[i],i]]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]);
+  let seq=[];
+  for(let t=1;jobs.length;t++){
+    const idx=jobs.findIndex(w=>w[0]<=t);
+    if(idx>=0){const [,end,i]=jobs.splice(idx,1)[0];if(end<t)throw new Error("Missed window");seq.push(i)}
+  }
+  return {seq,q};
+}
+function ordered(ds){
+  let a=Array(ds.length+1);a[ds.length]=2*ds.length+1;
+  for(let i=ds.length-1;i>=0;i--)a[i]=Math.min(ds[i],a[i+1]-1);a.pop();
+  if(a[0]<1)return {note:"Too many tasks need their first visit within an early prefix. No schedule exists."};
+  const t=Array.from({length:2*ds.length},(_,i)=>i+1).filter(s=>!a.includes(s)),k=t.findIndex((s,i)=>s>a[i]+ds[i]);
+  if(k!==-1)return {note:'Ordered matching fails at task '+(k+1)+': its paired slots '+a[k]+' and '+t[k]+' are '+(t[k]-a[k])+' apart, exceeding deadline '+ds[k]+'.'};
+  const seq=Array(t.length*2);
+  t.forEach((s,i)=>{seq[s-1]=seq[a[i]-1]=i});
+  return {seq,note:'Ordered matching also finds a legal schedule for this workload.'};
+}
+function draw(){
+  let pairs=[],num=0,den=1,ds=[];
+  $('slots').replaceChildren();$('pair').replaceChildren();$('ordered').textContent='';$('cuts').textContent='';
+  for(let i=0;i<3;i++){
+    const d=+$('d'+i).value, m=$('m'+i).valueAsNumber;
+    $('v'+i).value=d;
+    if(!Number.isInteger(m)||m<0||m>20){$('summary').textContent='Enter 0 to 20 tasks per class.';return}
+    if(m>0)pairs.push([d,m]);
+  }
+  for(const [d,m] of pairs){num=num*d+m*den;den*=d;for(let i=0;i<m;i++)ds.push(d)}
+  if(!ds.length){$('summary').textContent='Choose at least one task.';return}
+  ds.sort((a,b)=>a-b);
+  const div=gcd(num,den), ok=num<=den, check=ordered(ds), result=ok?assemble(ds):check;
+  $('summary').innerHTML='<b>Density</b><span class="numeral">'+(num/div)+' / '+(den/div)+'</span><div class="'+(ok?'ok':'warn')+'">'+(ok?'Guaranteed feasible':'Outside the guarantee')+'; '+ds.length+' tasks</div>';
+  $('ordered').textContent=check.note;
+  if(!ok){
+    $('cuts').textContent='Cuts are shown for workloads within the guarantee.';
+    if(check.seq)$('ordered').textContent='The ordered rule still finds a legal schedule here. Density one is a sufficient threshold, not a necessary condition.';
+  }else $('cuts').textContent='Cuts in task order: '+result.q.join(', ')+'.';
+  const seq=result.seq;
+  $('help').textContent=seq?'Each tile shows a slot number above its task ID. Select a tile to inspect both visits.':'No witness from this rule. See the matching check below.';
+  if(!seq)return;
+  const classes=[...new Set(ds)], visits=ds.map((_,i)=>[seq.indexOf(i)+1,seq.lastIndexOf(i)+1]);
+  if(seq.length!==ds.length*2||visits.some(([s,t],i)=>s<1||s>=t||s>ds[i]||t-s>ds[i]))throw new Error('Invalid schedule');
+  function select(i){
+    const [s,t]=visits[i];
+    Array.from($('slots').children).forEach((b,j)=>b.setAttribute('aria-pressed',String(seq[j]===i)));
+    $('pair').innerHTML='<strong>Task '+(i+1)+'; slots '+s+' and '+t+'</strong><p>First visit: '+s+' ≤ '+ds[i]+'<br>Gap: '+t+' − '+s+' = '+(t-s)+' ≤ '+ds[i]+'</p><p class="ok">All '+ds.length+' tasks pass both checks.</p>';
+  }
+  seq.forEach((task,t)=>{
+    const b=document.createElement('button');
+    b.type='button';b.innerHTML='<small>'+(t+1)+'</small>T'+(task+1);
+    b.className='c'+classes.indexOf(ds[task]);
+    b.setAttribute('aria-label','Slot '+(t+1)+', task '+(task+1)+', deadline '+ds[task]);
+    b.onclick=()=>select(task);
+    $('slots').append(b);
+  });
+  select(ds.length>1?1:0);
+}
+function preset(k){sets[k].forEach(([d,m],i)=>{$('d'+i).value=d;$('m'+i).value=m});draw()}
+Array.from($('presets').children).forEach((b,i)=>b.onclick=()=>preset(i));
+$('inputs').addEventListener('input',draw);
+preset(0);
+</script></html>

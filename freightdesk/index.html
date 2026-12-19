@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freightdesk 航序 | Ningan Jiang</title>
+<meta name="description" content="A simulated split delivery from the Freightdesk local prototype. Clear the shipment, release the first six pieces and record what the customer actually received.">
+<link rel="icon" href="../nj.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="desk.css">
+</head>
+<body>
+<header><a class="signature" href="../" aria-label="Ningan Jiang"><img src="../nj.png" width="44" height="44" alt=""></a>
+<nav><a href="../" id="back">Portfolio</a><a href="#screens" id="views">Screens</a><a href="?lang=zh" id="language">中文</a></nav></header>
+<main>
+<section id="background"><h1>Freightdesk <span lang="zh-CN">航序</span></h1>
+<p id="intro">Fourteen pieces have arrived in Shanghai. The customer will collect six now and eight later. Run both pickups in this simulation.</p></section>
+<section class="manifest">
+<div class="line"><b>FD-0004</b><button id="reset">Start over</button></div>
+<h2 id="route">Singapore to Shanghai</h2>
+<p id="cargo">Medical equipment parts, 281 kg, 2.4 m³</p>
+<div class="pieces" aria-hidden="true"></div>
+<div id="numbers" aria-live="polite"></div>
+</section>
+<section class="desk">
+<div>
+<h2 id="stage"></h2>
+<p id="hint"></p>
+<div id="checks">
+<label><input id="customs" type="checkbox" checked><span id="a">Regulatory clearance</span></label>
+<label><input id="carrier" type="checkbox" checked><span id="b">Carrier release</span></label>
+<label><input id="credit" type="checkbox"><span id="c">Finance approved credit</span></label>
+</div>
+<label id="amount" hidden><span id="qty">Pieces</span><input id="count" type="number" inputmode="numeric" min="1" step="1" value="6" required></label>
+<div class="links"><button id="next"></button><button id="cancel" hidden>Withdraw unused release</button></div>
+</div>
+<div><h2 id="logTitle">Shipment record</h2><ol id="log" aria-live="polite"></ol></div>
+</section>
+<section id="screens">
+<h2 id="original">The local application</h2>
+<p id="context">I wanted the sales, operations and finance teams to work from the same shipment record. An AI coding agent implemented the Windows prototype. These screens show its operations desk with sample data.</p>
+<div class="shots"><a href="dashboard.webp"><img src="dashboard.webp" loading="lazy" width="1440" height="940" alt="Freightdesk operations dashboard"></a><a href="mobile.webp"><img src="mobile.webp" loading="lazy" width="390" height="844" alt="The same dashboard on a phone"></a></div>
+</section>
+</main>
+<footer><a href="../">Ningan Jiang</a><a id="source" href="https://github.com/0x4649584d45/0x4649584d45.github.io/tree/main/freightdesk">Simulation code</a></footer>
+<script src="desk.js"></script>
+</body></html>

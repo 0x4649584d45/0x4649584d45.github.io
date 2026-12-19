@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Games and car models | Ningan Jiang</title>
+<meta name="description" content="A dive beneath a flooded cavern, a walk around an unbuilt campus, a musical harbour town and four vehicle models.">
+<link rel="icon" href="../nj.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header>
+<a href="../" class="signature" aria-label="Ningan Jiang"><img src="../nj.png" width="44" height="44" alt=""></a>
+<nav><a href="../">Portfolio</a><a href="#games">Games</a><a href="#cars">Car models</a></nav>
+</header>
+<main>
+<section id="background">
+<h1>Games and car models</h1>
+<p>I wanted to give players a reason to go back to places they’d already visited. In one game it’s a photograph. In another, a melody starts with a secret knock.</p>
+</section>
+<div id="games">
+<article id="understone">
+<div class="copy">
+<h2>Understone <span lang="zh-CN">潜迹</span></h2>
+<p>Bring a survey marker’s number back to the surface and an editor offers to buy it. You can take the money now or return to the same spot and photograph the markings with light from the side.</p>
+<p>I asked for rewards that would carry over to return visits at every site. The game keeps separate route journals for the 2D and 3D dives.</p>
+<div class="links"><a href="understone/">Play solo in Chinese</a><span>Keyboard and mouse</span></div>
+</div>
+<div class="view">
+<a id="scene" href="understone/"><img src="reef.webp" alt="First-person view of a sunlit cave in Understone" width="1280" height="720"></a>
+<div class="switch"><button aria-pressed="true" data-img="reef">First person</button><button aria-pressed="false" data-img="pixel">Pixel view</button></div>
+</div>
+</article>
+<article id="postcard">
+<div class="copy">
+<h2>Postcard 51 <span lang="zh-CN">第51张明信片</span></h2>
+<p>In 1946, The Architects Collaborative and I. M. Pei worked on a campus in Shanghai that was never built. This walk imagines how it might have felt to cross the courtyard at dusk.</p>
+<p>Switch to <span lang="zh-CN">档案线索</span> at any of the six stops to see which features came from the <a href="https://www.mplus.org.hk/sc/magazine/unearthing-i-m-peis-unbuilt-projects/">archive</a>. The layout and scale are interpretations.</p>
+<div class="links"><a href="postcard/">Explore the campus</a><span>Touch or keyboard, Chinese</span></div>
+</div>
+<a class="view" href="postcard/"><img src="postcard/dusk0.jpg" loading="lazy" alt="The courtyard and its reflection at dusk"></a>
+</article>
+<article id="letters">
+<div class="copy">
+<h2>Letters from Bailubu <span lang="zh-CN">白鹭埠来信</span></h2>
+<p>Lin Du is a postman on his first shift. The boats have just started sailing again. A letter is waiting under a blue enamel cup, and the three knocks that identify the postman become the opening notes of a tune.</p>
+<p>I wanted players to find the story by walking through town and talking to people. The recordings show how the same night crossing plays in 3D and pixel art, and how to write a tune with lights.</p>
+</div>
+<div class="view"><video controls playsinline preload="none" aria-label="Composing a melody with lights" width="1280" height="720" poster="music.webp" src="music.mp4"></video></div>
+<video class="wide" controls playsinline preload="none" aria-label="Side-by-side footage of the lantern crossing in both editions" poster="lanterns.webp" src="lanterns.mp4" width="1920" height="608"></video>
+</article>
+</div>
+<section id="cars">
+<h2>Car models</h2>
+<p>I used public references to study how parts fit and move. Where a drawing left a gap, I asked for the surrounding parts to constrain the shape. I left out internal structures I couldn’t substantiate.</p>
+<div class="pair">
+<figure><video controls playsinline preload="none" aria-label="Hyundai IONIQ 5 centre console moving on its rails" poster="ioniq.webp" src="ioniq.mp4" width="1280" height="800"></video>
+<figcaption>Hyundai IONIQ 5</figcaption><p>The centre console slides 140 mm along its rails. The gauge shows the position throughout the stroke.</p></figure>
+<figure><video controls playsinline preload="none" aria-label="Stella Vita roof lifting and solar panels extending" poster="stella.webp" src="stella.mp4" width="1024" height="600"></video>
+<figcaption>Stella Vita</figcaption><p>The roof rises to make standing room in Solar Team Eindhoven’s camper. The solar panels extend to either side.</p></figure>
+<figure><a href="camry.webp"><img src="camry.webp" width="1760" height="1303" loading="lazy" alt="Earlier and rebuilt Camry mirrors viewed from two angles"></a>
+<figcaption>Toyota Camry</figcaption><p>The revised mirror on the right has a new base and housing. For the bonnet, the reference was a <a href="https://www.ccsa.gmu.edu/models/2012-toyota-camry/">2012 Camry model from George Mason University</a>.</p></figure>
+<figure><a href="roadster.webp"><img src="roadster.webp" width="1760" height="1303" loading="lazy" alt="Earlier and rebuilt Roadster vents and front corner"></a>
+<figcaption>Tesla Roadster</figcaption><p>Matching views show how the vents and the front corner changed. The revised surfaces on the right catch a continuous highlight above the wheel.</p></figure>
+</div>
+<details><summary>How the bonnet surfaces were checked</summary><p>The Camry surface was compared with 2,210 held-out nodes from the outer panel of the GMU model. The 95th percentile of absolute vertical deviation was 0.440 mm. The Roadster reference was an earlier digital model. The same measure was 3.760 mm over 410 points on that mesh.</p></details>
+</section>
+<section class="credits">
+<h2>Credits</h2>
+<p>I directed these projects. AI agents wrote the software, produced the scenes and built the vehicle models. The interactive scenes use Three.js: <a href="understone/Third-party-LICENSE.txt">Understone licence</a> and <a href="postcard/THREE-LICENSE.txt">Postcard 51 licence</a>.</p>
+</section>
+</main>
+<footer><a href="../">Ningan Jiang</a><a href="#games">Back to games</a></footer>
+<script>
+const buttons=document.querySelectorAll('[data-img]');
+buttons.forEach(button=>button.onclick=()=>{
+  const img=document.querySelector('#scene img');
+  img.src=button.dataset.img+'.webp';
+  img.alt=button.dataset.img==='pixel'?'Side view of the underwater cave in pixel art':'First-person view of a sunlit cave in Understone';
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+});
+</script>
+</body></html>

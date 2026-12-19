@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Returning to a delivery zone | Ningan Jiang</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#16283e;--teal:#006b63;--paper:#f8f7f3;--line:#c6ccc8;--rust:#963d18;--dim:#435568}
+body{margin:0;background:var(--paper);font:16px/1.52 system-ui,sans-serif;color:var(--ink)}
+main{max-width:1110px;margin:0 auto;padding:28px clamp(16px,4vw,38px) 56px}
+header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 20px;border-bottom:1px solid var(--line);padding-bottom:14px;color:var(--teal);font-size:.88rem;font-weight:650;letter-spacing:.03em}
+h1,h2{font-family:Georgia,serif;line-height:1.1;font-weight:500}h1{font-size:clamp(2.1rem,5vw,3.7rem);margin:28px 0 12px;letter-spacing:-.035em}
+p{max-width:75ch;margin:.6em 0 1em}h2{font-size:1.7rem;margin:0}
+.lead{font-size:1.08rem}
+.controls,.maps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px}
+.controls{padding:18px 0 14px;border-top:1px solid var(--line);margin-top:25px}
+label{display:flex;justify-content:space-between;font-weight:650;margin-bottom:6px}
+select{width:100%;padding:10px;background:#fff;color:var(--ink);border:1px solid #71818d;border-radius:5px;font:inherit}
+input{width:100%;accent-color:var(--teal);min-height:36px;margin:0}
+output{color:var(--teal);font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+#prompt,.note{font-size:.94rem;color:var(--dim)}
+#prompt{margin:2px 0 14px}
+#summary{color:var(--teal);font:1.32rem/1.4 Georgia,serif;border-top:1px solid var(--line);padding:12px 0;max-width:none}
+article{min-width:0;background:white;border-top:3px solid var(--ink);padding:16px 18px}
+article+article{border-color:var(--teal)}
+.status{margin:.35rem 0 0;font-weight:650;color:var(--teal)}.miss{color:var(--rust)}
+svg{display:block;width:100%;height:auto}
+.order{font-size:clamp(.8rem,1.6vw,1.04rem);font-weight:650;word-spacing:.04em}
+.caption{font-size:.92rem;color:var(--dim);margin:7px 0 0}
+.empty{min-height:155px;display:grid;align-items:center}
+aside{margin:30px 0 14px;border-top:1px solid var(--line);padding-top:20px}
+aside p{max-width:85ch}
+@media(max-width:760px){.controls,.maps{grid-template-columns:1fr;gap:18px}article{padding:14px}main{padding-top:16px}header{font-size:.8rem}select{font-size:1rem}}
+</style>
+<nav aria-label="Notebook" style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:12px 6px;background:#16283e;font:14px system-ui"><a style="color:white" href="../../index.html#programme-ii">← Research notebook</a><a style="color:white" href="paper.pdf">PDF</a><a style="color:white" href="https://github.com/0x4649584d45/ai-research-notebook/tree/main/research-programme-ii/R04-last-mile-routing">Code and evidence ↗</a></nav><main>
+<header><span>AI Research Notebook</span><span>Delivery routing</span></header>
+<h1>Returning to a delivery zone</h1>
+<p class="lead">A driver can leave zone A for an urgent delivery, then come back. Move the arrival time to see which stops the driver can still reach before their deadlines.</p>
+<section class="controls" aria-label="Scenario settings">
+<div><label for="case">Teaching case</label><select id="case">
+<option>Same drive, more time</option><option>A shorter drive</option><option>A binding first stop</option><option>Rescued at arrival</option><option>A forced return</option><option>Extra time costs distance</option>
+</select></div>
+<div><label for="delay">Arrival delay <output id="clock" for="delay"></output></label>
+<input id="delay" type="range" min="0" max="10" step="1" value="5"></div>
+</section>
+<p id="prompt"></p>
+<div id="summary" aria-live="polite"></div>
+<div class="maps">
+<article><h2>No return</h2><div id="strict"></div></article>
+<article><h2>One return allowed</h2><div id="relaxed"></div></article>
+</div>
+<p class="note">Numbers identify stops. Letters identify zones. The diagram connects consecutive visits; travel takes one minute per horizontal or vertical grid step. Service takes one minute at every stop. Start and finish are fixed.</p>
+<aside>
+<h2>Results across 50,116 routes</h2>
+<p>In the historical-route model, one return added delay tolerance on <b>2,410 of 50,116</b> jointly feasible twelve-stop blocks within a two-hour horizon. Among beneficiaries the median gain was 58.15 seconds. Across all eligible blocks the mean was 10.00 seconds.</p>
+<p class="note">The six maps above are original examples, not customer locations. All 720 interior orders were checked for each case. The archive analysis uses the 2021 Amazon Last Mile Routing Research Challenge Dataset (Amazon.com, Inc. or affiliates, CC BY-NC 4.0) and estimates scheduling options, not actual driver savings.</p>
+</aside>
+</main>
+<script type="application/json" id="library">[{"id":"sequence","coords":[[0,0],[1,0],[1,1],[0,1],[3,1],[3,2],[4,2],[5,2]],"zones":[0,0,0,1,2,2,2,2],"service":[600,600,600,600,600,600,600,600],"due":[null,null,null,5400,null,null,null,null],"finish":24000,"fronts":[[[5400,1000000000,[0,1,2,3,4,5,6,7]]],[[5400,1000000000,[0,1,3,2,4,5,6,7]]],[[5400,1800,[0,1,2,3,4,5,6,7]]],[[5400,4200,[0,3,1,2,4,5,6,7]]],[[5400,1800,[0,1,2,3,4,5,6,7]]],[[5400,4200,[0,3,1,2,4,5,6,7]]]]},{"id":"drive","coords":[[0,0],[2,0],[2,1],[0,1],[3,1],[3,2],[4,2],[5,2]],"zones":[0,0,0,1,2,2,2,2],"service":[600,600,600,600,600,600,600,600],"due":[null,null,null,null,null,null,null,null],"finish":13200,"fronts":[[[6600,1000000000,[0,1,2,3,4,5,6,7]]],[[5400,1000000000,[0,3,1,2,4,5,6,7]]],[[6600,1000000000,[0,1,2,3,4,5,6,7]]],[[5400,1000000000,[0,3,1,2,4,5,6,7]]],[[6600,1800,[0,1,2,3,4,5,6,7]]],[[5400,3000,[0,3,1,2,4,5,6,7]]]]},{"id":"masked","coords":[[0,0],[2,0],[2,1],[0,1],[3,1],[3,2],[4,2],[5,2]],"zones":[0,0,0,1,2,2,2,2],"service":[600,600,600,600,600,600,600,600],"due":[1200,null,null,null,null,null,null,null],"finish":12600,"fronts":[[[6600,1000000000,[0,1,2,3,4,5,6,7]]],[[5400,1000000000,[0,3,1,2,4,5,6,7]]],[[6600,1200,[0,1,2,3,4,5,6,7]]],[[5400,1200,[0,3,1,2,4,5,6,7]]],[[6600,1200,[0,1,2,3,4,5,6,7]]],[[5400,1200,[0,3,1,2,4,5,6,7]]]]},{"id":"rescue","coords":[[0,0],[1,0],[1,1],[0,1],[3,1],[3,2],[4,2],[5,2]],"zones":[0,0,0,1,2,2,2,2],"service":[600,600,600,600,600,600,600,600],"due":[null,null,null,3000,null,null,null,null],"finish":24000,"fronts":[[[5400,1000000000,[0,1,2,3,4,5,6,7]]],[[5400,1000000000,[0,1,3,2,4,5,6,7]]],[],[[5400,1800,[0,3,1,2,4,5,6,7]]],[],[[5400,1800,[0,3,1,2,4,5,6,7]]]]},{"id":"structural","coords":[[0,0],[1,0],[1,1],[0,1],[3,1],[3,2],[4,2],[5,2]],"zones":[0,0,0,1,2,2,2,0],"service":[600,600,600,600,600,600,600,600],"due":[null,null,null,null,null,null,null,null],"finish":24000,"fronts":[[],[[5400,1000000000,[0,1,2,3,4,5,6,7]]],[],[[5400,1000000000,[0,1,2,3,4,5,6,7]]],[],[[5400,13800,[0,1,2,3,4,5,6,7]]]]},{"id":"cost","coords":[[0,0],[1,0],[1,1],[2,1],[3,1],[3,2],[4,2],[5,2]],"zones":[0,0,0,1,2,2,2,2],"service":[600,600,600,600,600,600,600,600],"due":[null,null,null,7200,null,null,null,null],"finish":24000,"fronts":[[[4200,1000000000,[0,1,2,3,4,5,6,7]]],[[4200,1000000000,[0,1,2,3,4,5,6,7]]],[[4200,3600,[0,1,2,3,4,5,6,7]]],[[4200,3600,[0,1,2,3,4,5,6,7]],[5400,4200,[0,1,3,2,4,5,6,7]],[6600,4800,[0,3,1,2,4,5,6,7]]],[[4200,3600,[0,1,2,3,4,5,6,7]]],[[4200,3600,[0,1,2,3,4,5,6,7]],[5400,4200,[0,1,3,2,4,5,6,7]],[6600,4800,[0,3,1,2,4,5,6,7]]]]}]</script>
+<script>
+const byId=id=>document.getElementById(id), library=JSON.parse(byId('library').textContent);
+const descriptions=[
+'Visiting B just after stop 1 protects its deadline without increasing the shortest drive.',
+'The only deadline is at the exit. Every minute saved on the road adds one minute of tolerance.',
+'Stop 1 closes early. A faster route cannot change this first appointment.',
+'No continuous-zone order can serve stop 4 by its deadline, even at zero delay.',
+'The first and last stops are in A. Visiting the other zones forces a return even without appointments.',
+'At six, seven and eight minutes of delay the cheapest feasible return routes drive seven, nine and eleven minutes.'
+];
+const initial=[5,4,3,0,0,7];
+const palette=['#006b63','#963d18','#384b90'];
+function draw(data,path,budget) {
+  const points=data.coords.map(([x,y])=>[32+x*74,174-y*72]);
+  let s='<svg role="img" aria-label="Visits '+path.map(i=>i+1).join(', ')+'" viewBox="0 0 434 208">';
+  for(let i=0;i<6;i++)s+='<path stroke="#e6e6e0" d="M'+(32+74*i)+' 16v172"/>';
+  for(let i=0;i<3;i++)s+='<path stroke="#e6e6e0" d="M14 '+(30+72*i)+'h406"/>';
+  for(let i=1;i<path.length;i++){
+    const [x,y]=points[path[i-1]],[u,v]=points[path[i]];
+    const dx=u-x,dy=v-y,len=Math.hypot(dx,dy),off=len>180?58:len>115?24:0;
+    const mx=(u+x)/2-dy/len*off,my=(v+y)/2+dx/len*off;
+    const color=budget?'#006b63':'#16283e';
+    s+='<path fill="none" stroke="'+color+'" stroke-width="3" d="M'+x+' '+y+'Q'+mx+' '+my+' '+u+' '+v+'"/>';
+    s+='<path fill="'+color+'" transform="translate('+((mx+(x+u)/2)/2)+' '+((my+(y+v)/2)/2)+') rotate('+(Math.atan2(dy,dx)*180/Math.PI)+')" d="M6 0L-6 -5V5Z"/>';
+  }
+  points.forEach(([x,y],i)=>{
+    s+='<circle cx="'+x+'" cy="'+y+'" r="18" stroke="white" stroke-width="2" fill="'+palette[data.zones[i]]+'"/>';
+    s+='<text x="'+x+'" y="'+(y+5)+'" fill="white" font-size="14" font-weight="700" text-anchor="middle">'+(i+1)+'ABC'[data.zones[i]]+'</text>';
+  });
+  return s+'</svg>';
+}
+function update(){
+ const i=byId('case').selectedIndex,k=library[i],t=+byId('delay').value;
+ byId('clock').textContent=t+' min';
+ byId('delay').setAttribute('aria-valuetext',t+' minutes');
+ byId('prompt').textContent=k.due.map((v,j)=>v===null?'':'Start service at stop '+(j+1)+' by minute '+(v/600)+'. ').join('')+'Finish service at stop 8 by minute '+(k.finish/600)+'. '+descriptions[i];
+ let latest=[];
+ for(let b=0;b<2;b++){
+   const list=k.fronts[4+b],box=byId(b?'relaxed':'strict');
+   if(!list.length){
+     latest.push(null);
+     box.innerHTML='<p class="status miss">No feasible order</p><div class="empty">'+(k.id==='structural'?'A return is forced by the two endpoints.':'The appointment fails even with no delay.')+'</div>';continue;
+   }
+   const last=list.at(-1),best=list.find(r=>r[1]>=600*t),[cost,limit,path]=best||last,max=last[1]/600;latest.push(max);
+   let time=t,events=[];
+   path.forEach((j,a)=>{
+     if(a){const [x,y]=k.coords[path[a-1]],[u,v]=k.coords[j];time+=Math.abs(x-u)+Math.abs(y-v);}
+     if(k.due[j]!==null)events.push('Stop '+(j+1)+' starts at '+time+' (due '+k.due[j]/600+').');
+     time++;
+   });
+   box.innerHTML='<p class="status '+(best?'':'miss')+'">'+(best?'Feasible':'Too late')+'; latest arrival '+max+' min</p>'+draw(k,path,b)+'<div class="order">'+path.map(j=>j+1).join(' → ')+'</div><div class="caption">'+(best?'Cheapest feasible order':'Latest-tolerance order shown')+'; '+cost/600+' min driving. '+events.join(' ')+' Finish at minute '+time+'.</div>';
+ }
+ const [a,d]=latest;
+ byId('summary').textContent=(a===null?'A return is necessary. ':d===a?'No extra tolerance. ':('Added tolerance: '+(d-a)+' min. '))+(t>d?'Neither rule works at this delay.':a===null||t>a?'Only the return rule works at this delay.':'Both rules work at this delay.');
+}
+byId('case').onchange=()=>{const i=byId('case').selectedIndex;byId('delay').max=i===4?25:10;byId('delay').value=initial[i];update()};
+byId('delay').oninput=update;
+update();
+</script>
+</html>
