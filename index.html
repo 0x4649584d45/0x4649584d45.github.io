@@ -1,61 +1,110 @@
 <!doctype html>
-<html lang="en" id="top"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ningan Jiang · Selected work</title>
-<meta name="description" content="Try an airfreight pricing decision, audit an AI agent’s reply and explore six research papers. Selected projects by Ningan Jiang, an astrophysics graduate of the University of St Andrews.">
-<link rel="icon" href="nj.png"><link rel="stylesheet" href="style.css">
-<meta property="og:image" content="https://0x4649584d45.github.io/airfreight/cover.webp">
-</head><body>
-<a class="skip" href="#main">Skip to work</a>
-<header class="wrap"><a class="brand" href="#top"><img src="nj.png" width="43" height="43" alt="">Ningan Jiang</a>
-<nav aria-label="Portfolio"><a href="#work">Work</a><a href="research/">Research</a><a href="#background">About</a><a href="https://github.com/0x4649584d45">GitHub ↗</a></nav></header>
-<main id="main"><section id="work" class="wrap">
-<div class="label"><h1>Selected work</h1><span>Forecasting　/　Operations　/　AI</span></div>
-<article id="airfreight">
-<a href="airfreight/" class="art"><img src="airfreight/cover.webp" width="1320" height="880" fetchpriority="high" alt="Airfreight Outlook: open the price calculator"></a>
-<div class="feature"><p class="kicker">01　/　Airfreight Outlook</p>
-<h2>Lock now,<br><i>or wait?</i></h2>
-<p>A one-yuan difference per kilo is worth ¥10,000 on a ten-tonne shipment. Try a Shanghai–Los Angeles booking and see when locking capacity pays off.</p>
-<div class="links"><a class="cta" href="airfreight/">Try the calculator <span>↗</span></a><a href="https://github.com/0x4649584d45/airfreight-outlook">Code</a></div>
-<p class="credit">I redirected a quoting prototype towards the manager’s buying decision and required dated, comparable rates. Codex implemented the research and software.</p>
-</div></article>
-<div class="pair">
-<article id="retail"><a class="art" href="retail/"><img src="retail/cover.webp" width="1320" height="880" alt="Two red desk lamps: open the simulated return"></a>
-<p class="kicker">02　/　Retail AI reliability</p>
-<h2>Did the lamps go back?</h2><p>The agent told a customer both lamps had been returned. The receipt only showed a request. I asked for an immediate correction and separate scores for the action and the reply.</p>
-<p class="credit">AI built the simulator and ran 294 sessions on simulated orders, including nine interrupted calls.</p>
-<div class="links"><a href="retail/">Review the order →</a><a lang="zh-CN" href="retail/?lang=zh">中文版</a><a href="https://github.com/0x4649584d45/retail-agent-lab">Code</a></div></article>
-<article id="research"><a class="art graph" href="research/" aria-label="Open the AI Research Notebook"><span>Gains from trade</span><img src="research/trade.svg" width="552" height="261" alt="The guaranteed share of gains peaks at two thirds around a fair coin."><em>Buyer proposes <b>p</b> Seller proposes</em></a>
-<p class="kicker">03　/　AI Research Notebook</p>
-<h2>Who sets the price?</h2><p>A coin picks who makes the offer. How far can you bias it before the guarantee falls? Explore one of six working papers in mathematics, learning theory and economics.</p>
-<p class="credit">I chose the directions and asked for reproducible results. AI assistants developed the arguments, code, drafts and checks.</p>
-<div class="links"><a href="research/#trade-lab">Move the coin bias →</a><a href="research/#mathematics">All six papers</a></div></article>
-</div>
-<article id="taxi" class="case"><div class="taxiplot">
-<div class="checker"></div><p>Manhattan　/　December 2024</p><h3>Average error</h3><p>Pickups per zone-hour · lower is better</p>
-<figure><div>Last week, same hour <b>20.46</b></div><i></i>
-<div>Yesterday, same hour <b>17.06</b></div><i style="width:83.4%"></i>
-<div>Gradient boosting <b>10.06</b></div><i style="width:49.2%"></i></figure>
-<div class="switch"><button aria-pressed="true" data-base="17.06">vs yesterday</button><button aria-pressed="false" data-base="20.46">vs last week</button></div>
-<output id="reduction">7.00 fewer pickups of error per zone-hour (41.0% lower).</output></div>
-<div><p class="kicker">04　/　NYC taxi demand</p><h2>One hour, 69 zones</h2>
-<p>I led demand modelling on a four-person team studying driver scheduling. When testing on Manhattan’s yellow taxi trips, I kept all 69 zones for each hour together. A random split could put the same hour on both sides of the test.</p>
-<p>I helped preprocess the data, compared seasonal baselines with regression, boosting and a neural network, then reran the models when our shared preprocessing changed. I prepared the comparisons and figures for our report.</p>
-<p class="credit">Rolling December evaluation. Each forecast could use demand already observed that month.</p>
-</div></article>
-<article id="workflow" class="case"><div><p class="kicker">05　/　Operations</p><h2>The rule the spreadsheet didn’t explain</h2></div>
-<div><p>I asked colleagues to walk me through a recurring report. Their instructions disagreed. I wrote out the steps and checked each exception with the people who handled it before deciding which calls still needed a person.</p>
-<p>I used an AI coding agent to develop a local C# tool and led debugging and iteration around actual use.</p></div></article>
-</section></main>
-<footer id="background"><div class="wrap"><img src="nj.png" width="64" height="64" alt=""><div><h2>Ningan Jiang</h2>
-<p>BSc (Hons) Astrophysics, University of St Andrews. I work in English and Mandarin, using Python, pandas, NumPy, scikit-learn, Matplotlib and Jupyter for analysis. I also work with Git, WSL and scientific computing environments.</p></div>
-<div class="contact"><a href="mailto:ninganjiang@outlook.com">Email ↗</a><a href="https://www.linkedin.com/in/ningan-jiang-095012418">LinkedIn ↗</a><a href="https://github.com/0x4649584d45">GitHub ↗</a></div></div></footer>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ningan Jiang</title>
+  <meta name="description" content="Ningan Jiang’s work on airfreight pricing, taxi demand in Manhattan and the evaluation of AI customer service, with interactive examples and research notes.">
+  <link rel="icon" href="nj.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to projects</a>
+<header>
+  <a href="#top" class="signature" aria-label="Ningan Jiang"><img src="nj.png" width="44" height="44" alt=""></a>
+  <nav aria-label="Main"><a href="research/">Research</a><a href="https://github.com/0x4649584d45">GitHub</a><a href="mailto:ninganjiang@outlook.com">Email</a></nav>
+</header>
+<main id="main">
+  <section id="background">
+    <h1>Ningan Jiang</h1>
+    <p>I studied astrophysics at the University of St Andrews. My recent work covers freight operations, demand forecasting and AI evaluation.</p>
+  </section>
+  <div id="work">
+    <article id="airfreight">
+      <div class="copy">
+        <h2><a href="airfreight/">Airfreight pricing</a></h2>
+        <p>The prototype priced shipments for customers. I wanted to help the forwarder decide when to buy space on the flight.</p>
+        <p>I asked for prices the buyer could see on the booking date. We couldn’t verify a consistent series for this route, so the calculator uses the buyer’s estimates. Codex implemented the analysis and software.</p>
+        <div class="links"><a href="airfreight/#calculator">Cost calculator</a><a href="https://github.com/0x4649584d45/airfreight-outlook">Source code</a></div>
+      </div>
+      <figure class="freight">
+        <figcaption>Shanghai to Los Angeles</figcaption>
+        <p>Example booking of 10,000 kg at ¥41/kg</p>
+        <div class="scenario"><label for="rate">Rate at departure</label><b id="unit">¥40/kg</b></div>
+        <input type="range" min="38" max="44" step="0.5" value="40" id="rate">
+        <div class="ends" aria-hidden="true"><span>¥38</span><span>¥41</span><span>¥44</span></div>
+        <output id="difference" for="rate">Booking early costs ¥10,000 more.</output>
+      </figure>
+    </article>
+    <article id="taxi">
+      <div class="copy">
+        <h2>New York taxi demand</h2>
+        <p>Our team of four used 2024 yellow taxi trips to forecast hourly pickups in Manhattan. I led the modelling. One hour produced 69 rows, one for each zone. I kept those rows together so the same hour could never appear in both training and testing.</p>
+        <p>When our shared preprocessing changed, I reran the comparisons. Gradient boosting had the lowest average error in our rolling December test.</p>
+        <details><summary>How I tested the forecasts</summary><p>I helped prepare the data and compared seasonal baselines with regression, gradient boosting and a neural network. Each prediction could use trips already observed that December. I prepared the model comparisons and figures for our report.</p></details>
+      </div>
+      <figure class="taxi">
+        <figcaption>Mean absolute error</figcaption>
+        <p>Pickups per zone per hour, December 2024</p>
+        <div class="line">Same hour last week <b>20.46</b></div><i></i>
+        <div class="line">Same hour yesterday <b>17.06</b></div><i style="width:83.38%"></i>
+        <div class="line">Gradient boosting <b>10.06</b></div><i class="best" style="width:49.17%"></i>
+        <div class="switch" aria-label="Compare against"><button aria-pressed="true" data-base="17.06">Yesterday</button><button aria-pressed="false" data-base="20.46">Last week</button></div>
+        <output id="reduction">Reduction in error: 7.00 pickups (41.0%).</output>
+      </figure>
+    </article>
+    <article id="retail">
+      <div class="copy">
+        <h2><a href="retail/">Retail AI evaluation</a></h2>
+        <p>A customer asked to return two desk lamps and keep a chair. The assistant filed the right request. Then it told the customer that both lamps had already been returned.</p>
+        <p>I asked for an immediate correction and separate scores for the order change and the message. AI assistants built the simulator and ran 294 sessions with simulated orders. Nine calls were interrupted.</p>
+        <div class="links"><a href="retail/">Order review</a><a lang="zh-CN" href="retail/?lang=zh">中文案例</a><a href="https://github.com/0x4649584d45/retail-agent-lab">Source code</a></div>
+      </div>
+      <figure class="ticket">
+        <figcaption>Order #S51</figcaption>
+        <dl><dt>Order status</dt><dd><code>return requested</code></dd>
+        <dt>Agent’s reply</dt><dd>“Both desk lamps in order #S51 <mark>have been returned</mark>, with the refund directed to your original credit card ending in 1010.”</dd></dl>
+        <a href="retail/evidence/098-return.json">Recorded simulation</a>
+      </figure>
+    </article>
+    <article id="research">
+      <div class="copy">
+        <h2><a href="research/">AI Research Notebook</a></h2>
+        <p>I wanted to see how far AI could take a research problem on its own. I chose the directions and asked for results readers could check. AI assistants worked out the arguments, wrote the manuscripts and code, and ran the checks.</p>
+        <p>The six working papers cover mathematics, learning theory and economics. They have not been submitted to a journal or peer reviewed.</p>
+        <div class="links"><a href="research/#mathematics">Working papers</a><a href="https://github.com/0x4649584d45/ai-research-notebook">Code and proofs</a></div>
+      </div>
+      <figure class="trade">
+        <figcaption>Gains from trade</figcaption>
+        <a href="research/#trade-lab"><img src="research/trade.svg" width="552" height="261" alt="The guaranteed share of gains peaks at two thirds near an even chance of either party making the offer."></a>
+        <a href="research/#trade-lab">Change the seller’s chance of making an offer</a>
+      </figure>
+    </article>
+    <article id="workflow">
+      <div class="copy"><h2>Reporting software</h2>
+        <p>When I asked colleagues to walk me through a recurring report, I got different instructions for the same step. I checked the exceptions with the people handling them and worked out which decisions still needed a person.</p>
+        <p>I used an AI coding agent to develop a local C# tool. I led the debugging and revised the workflow after trying it in the office.</p>
+      </div>
+    </article>
+  </div>
+</main>
+<footer><div><strong>Ningan Jiang</strong><p>BSc (Hons) Astrophysics, University of St Andrews</p><p>English and Mandarin</p></div>
+<nav aria-label="Contact"><a href="mailto:ninganjiang@outlook.com">Email</a><a href="https://www.linkedin.com/in/ningan-jiang-095012418">LinkedIn</a><a href="https://github.com/0x4649584d45">GitHub</a></nav></footer>
 <script>
+const rate=document.querySelector('#rate');
+function updateRate(){
+  const r=rate.valueAsNumber,delta=Math.round((41-r)*10000);
+  document.querySelector('#unit').textContent='¥'+r+'/kg';
+  rate.setAttribute('aria-valuetext',r+' yuan per kilogram');
+  document.querySelector('#difference').textContent=delta===0?'Both bookings cost ¥410,000.':'Booking early '+(delta>0?'costs ':'saves ')+'¥'+Math.abs(delta).toLocaleString('en-US')+(delta>0?' more.':'.');
+}
+rate.addEventListener('input',updateRate);
+updateRate();
 const baselines=document.querySelectorAll('[data-base]');
 baselines.forEach(button=>button.addEventListener('click',()=>{
   baselines.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
   const base=Number(button.dataset.base),delta=base-10.06;
-  document.getElementById('reduction').textContent=delta.toFixed(2)+' fewer pickups of error per zone-hour ('+(100*delta/base).toFixed(1)+'% lower).';
+  document.getElementById('reduction').textContent='Reduction in error: '+delta.toFixed(2)+' pickups ('+(100*delta/base).toFixed(1)+'%).';
 }));
 </script>
 </body></html>

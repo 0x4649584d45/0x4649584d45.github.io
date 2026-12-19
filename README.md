@@ -1,13 +1,11 @@
-# Ningan Jiang · Selected work
+# Ningan Jiang
 
-**[Open the portfolio](https://0x4649584d45.github.io/)** · [GitHub profile](https://github.com/0x4649584d45)
+This repository serves [my portfolio](https://0x4649584d45.github.io/). My [GitHub profile](https://github.com/0x4649584d45) links to the same projects.
 
-[![Ningan Jiang’s portfolio featuring the airfreight decision](portfolio.jpg)](https://0x4649584d45.github.io/)
+- [Airfreight pricing](https://0x4649584d45.github.io/airfreight/) compares two booking dates for the same shipment. The [research repository](https://github.com/0x4649584d45/airfreight-outlook) includes the price definitions and dated observations.
+- [New York taxi demand](https://0x4649584d45.github.io/#taxi) compares hourly forecasts with two seasonal baselines.
+- [Retail AI evaluation](https://0x4649584d45.github.io/retail/) follows a simulated return from the order record to the agent’s reply. The [Chinese edition](https://0x4649584d45.github.io/retail/?lang=zh) uses the same [recorded cases](https://github.com/0x4649584d45/retail-agent-lab).
+- [AI Research Notebook](https://0x4649584d45.github.io/research/) includes a trade model and [six working papers with code](https://github.com/0x4649584d45/ai-research-notebook).
+- [Reporting software](https://0x4649584d45.github.io/#workflow) describes the exceptions I checked before automating a recurring report.
 
-- [Lock now, or wait?](https://0x4649584d45.github.io/airfreight/) — Change an assumed spot rate and compare the cost of buying capacity. [Source](https://github.com/0x4649584d45/airfreight-outlook)
-- [Did the lamps go back?](https://0x4649584d45.github.io/retail/) — Compare a recorded AI reply with the return request. [中文](https://0x4649584d45.github.io/retail/?lang=zh) · [Source](https://github.com/0x4649584d45/retail-agent-lab)
-- [Who sets the price?](https://0x4649584d45.github.io/research/) — Explore a theorem and six working papers. [Manuscripts and checks](https://github.com/0x4649584d45/ai-research-notebook)
-- [NYC taxi demand](https://0x4649584d45.github.io/#taxi) — Compare rolling forecast errors against two baselines.
-- [Reporting workflow](https://0x4649584d45.github.io/#workflow) — How I resolved conflicting instructions before automating a report.
-
-The site is static. Serve this directory with a local web server to preview it. The two case studies include project notices and licences in their respective directories.
+To preview the static site, serve this directory with a local web server. The two interactive case studies include project notices and licences in their respective directories.

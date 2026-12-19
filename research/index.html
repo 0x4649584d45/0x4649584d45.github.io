@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>AI Research Notebook · Ningan Jiang</title>
+  <title>AI Research Notebook by Ningan Jiang</title>
   <meta name="description" content="Six working papers on finite geometry, graph spectra, learning, reasoning and economic theory, with manuscripts and reproducible checks.">
   <link rel="icon" href="../nj.png">
   <link rel="stylesheet" href="style.css">
@@ -13,17 +13,17 @@
 <div class="wrap">
   <header>
     <a class="brand" href="../"><img src="../nj.png" alt="" width="35" height="35">Ningan Jiang</a>
-    <nav aria-label="Portfolio"><a href="../#work">Work</a><a href="./" aria-current="page">Research</a><a href="../#background">About</a><a href="https://github.com/0x4649584d45">GitHub ↗</a></nav>
+    <nav aria-label="Portfolio"><a href="../#work">Work</a><a href="./" aria-current="page">Research</a><a href="../#background">About</a><a href="https://github.com/0x4649584d45">GitHub</a></nav>
   </header>
   <main id="main">
     <section class="notebook-intro" aria-labelledby="notebook-title">
-      <div class="mast"><div><p class="field">Mathematics　/　AI theory　/　Economics</p>
-      <h1 id="notebook-title">AI Research<br><i>Notebook</i></h1>
-      <p class="lead">I started with a question: how far can AI take a research problem on its own? Here are six working papers with arguments and code you can check.</p>
-      <a class="browse" href="#mathematics">Browse all six papers ↓</a></div>
+      <div class="mast"><div>
+      <h1 id="notebook-title">AI Research Notebook</h1>
+      <p class="lead">I started this project to see how far AI could take a research problem on its own. I chose the directions and asked for results that readers could reproduce.</p>
+      <a class="browse" href="#mathematics">Six working papers</a></div>
       <section id="trade-lab" aria-labelledby="trade-title">
-        <h2 id="trade-title">Who sets the price?</h2>
-        <p>A coin picks the seller or buyer to make an offer. Change the odds to see how much of the gain from efficient trade is guaranteed.</p>
+        <h2 id="trade-title">Gains from trade</h2>
+        <p>A coin decides whether the buyer or the seller proposes a price. Move the slider to see how the odds affect the minimum share of gains from efficient trade.</p>
         <div class="reading"><span>Worst-case share of gains</span><output id="guarantee" for="bias">66.67%</output></div>
         <svg viewBox="0 0 552 261" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Worst-case share of efficient trade gains, rising from 50% to a flat peak of two thirds at the centre, then falling to 50%.">
 <defs><pattern id="grid" width="23" height="20" x="54" y="11" patternUnits="userSpaceOnUse"><path d="M0 20V0H23" fill="none" stroke="#aaa9ff" opacity=".32"/></pattern><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#a8a6ff" stop-opacity=".54"/><stop offset="1" stop-color="#8286ff" stop-opacity=".08"/></linearGradient></defs>
@@ -36,10 +36,10 @@
         <input id="bias" type="range" min="0" max="300" value="150">
         <div class="presets"><button data-bias="150">Fair coin</button><button data-bias="200">Seller ⅔</button><button data-bias="300">Seller only</button></div>
         <p id="readout"></p>
-        <p class="note">Independent buyer value and seller cost, each with at most two levels. The coin is independent of both. <a href="#econ-trade">Read the proof ↓</a></p>
+        <p class="note">Independent buyer value and seller cost, each with at most two levels. The coin is independent of both. <a href="#econ-trade">Paper and proof</a></p>
       </section></div>
-      <div class="role"><p class="byline">I chose the research directions and asked for reproducible results. AI assistants developed the arguments, wrote the programs and manuscripts, and checked the work in separate runs. These are working papers; none has been submitted to or reviewed by a journal.</p>
-      <a href="https://github.com/0x4649584d45/ai-research-notebook">Research repository ↗</a></div>
+      <div class="role"><p class="byline">AI assistants developed the arguments, wrote the programs and manuscripts, and checked the work in separate runs. None of the papers has been submitted to or reviewed by a journal.</p>
+      <a href="https://github.com/0x4649584d45/ai-research-notebook">Research repository</a></div>
     </section>
     <div class="notebook-layout">
       <aside aria-label="Notebook index">
@@ -53,14 +53,14 @@
           <article id="math-cap" aria-labelledby="math-cap-title">
             <p class="field">Finite geometry</p>
             <h3 id="math-cap-title">A 41-parabola construction and its limit</h3>
-            <p>Start with curves of the form <i>y</i> = <i>cx</i><sup>2</sup> and remove their common origin. How many can be combined without three points on the same line over the field of three elements? In extension degree ten, a published construction used 40 curves. This paper gives 41 and rules out 42 in that family. In degree eight the maximum is 20.</p>
-            <div class="paper-links"><a href="https://github.com/0x4649584d45/ai-research-notebook/blob/main/papers/math-cap/manuscript.pdf" aria-label="A 41-parabola construction and its limit: manuscript PDF">Manuscript <small>PDF</small></a><a href="https://github.com/0x4649584d45/ai-research-notebook/tree/main/papers/math-cap" aria-label="A 41-parabola construction and its limit: project and reproduction files">Project &amp; code ↗</a></div>
+            <p>Start with curves of the form <i>y</i> = <i>cx</i><sup>2</sup> and remove their common origin. The aim is to keep any three points from lying on a line over the field of three elements. In extension degree ten, a published construction used 40 curves. This paper gives 41 and rules out 42 in that family. In degree eight the maximum is 20.</p>
+            <div class="paper-links"><a href="https://github.com/0x4649584d45/ai-research-notebook/blob/main/papers/math-cap/manuscript.pdf" aria-label="A 41-parabola construction and its limit: manuscript PDF">Manuscript <small>PDF</small></a><a href="https://github.com/0x4649584d45/ai-research-notebook/tree/main/papers/math-cap" aria-label="A 41-parabola construction and its limit: project and reproduction files">Project &amp; code</a></div>
           </article>
           <article id="math-spectral" aria-labelledby="math-spectral-title">
             <p class="field">Spectral graph theory</p>
             <h3 id="math-spectral-title">The two lowest graph energies</h3>
             <p>Discard the largest and the two smallest adjacency eigenvalues of a graph, then sum the squares of the rest. Among graphs of rank at least six, only two graph shapes, up to isolated vertices, have energy at most 0.81. They attain the two smallest values. Independent integer calculations check the classification.</p>
-            <div class="paper-links"><a href="https://github.com/0x4649584d45/ai-research-notebook/blob/main/papers/math-spectral/manuscript.pdf" aria-label="The two lowest graph energies: manuscript PDF">Manuscript <small>PDF</small></a><a href="https://github.com/0x4649584d45/ai-research-notebook/tree/main/papers/math-spectral" aria-label="The two lowest graph energies: project and reproduction files">Project &amp; code ↗</a></div>
+            <div class="paper-links"><a href="https://github.com/0x4649584d45/ai-research-notebook/blob/main/papers/math-spectral/manuscript.pdf" aria-label="The two lowest graph energies: manuscript PDF">Manuscript <small>PDF</small></a><a href="https://github.com/0x4649584d45/ai-research-notebook/tree/main/papers/math-spectral" aria-label="The two lowest graph energies: project and reproduction files">Project &amp; code</a></div>
           </article>
         </section>
         <section class="collection" id="ai-theory" aria-labelledby="ai-theory-title">
@@ -69,13 +69,13 @@
             <p class="field">Online learning</p>
             <h3 id="ai-abstention-title">Learning when a skipped label stays hidden</h3>
             <p>An online classifier can abstain, but then it never sees the true label. If the clean examples arrive in uniformly random order and injected examples are fixed in advance, the paper bounds clean abstentions at every point up to a fixed horizon. For one-dimensional thresholds, each update takes logarithmic time.</p>
-            <div class="paper-links"><a href="https://github.com/0x4649584d45/ai-research-notebook/blob/main/papers/ai-abstention/manuscript.pdf" aria-label="Learning when a skipped label stays hidden: manuscript PDF">Manuscript <small>PDF</small></a><a href="https://github.com/0x4649584d45/ai-research-notebook/tree/main/papers/ai-abstention" aria-label="Learning when a skipped label stays hidden: project and reproduction files">Project &amp; code ↗</a></div>
+            <div class="paper-links"><a href="https://github.com/0x4649584d45/ai-research-notebook/blob/main/papers/ai-abstention/manuscript.pdf" aria-label="Learning when a skipped label stays hidden: manuscript PDF">Manuscript <small>PDF</small></a><a href="https://github.com/0x4649584d45/ai-research-notebook/tree/main/papers/ai-abstention" aria-label="Learning when a skipped label stays hidden: project and reproduction files">Project &amp; code</a></div>
           </article>
           <article id="ai-prefix" aria-labelledby="ai-prefix-title">
             <p class="field">Test-time reasoning</p>
             <h3 id="ai-prefix-title">When to restart a reasoning prefix</h3>
-            <p>A verifier returns the first candidate it accepts, including an incorrect one. Is it better to branch from the same prefix or to start again? Two models can agree on every outcome of two trials yet give opposite rankings for three independent prefixes versus three continuations from one prefix. The paper also gives sharp bounds for any fixed ordering of the attempts.</p>
-            <div class="paper-links"><a href="https://github.com/0x4649584d45/ai-research-notebook/blob/main/papers/ai-prefix/manuscript.pdf" aria-label="When to restart a reasoning prefix: manuscript PDF">Manuscript <small>PDF</small></a><a href="https://github.com/0x4649584d45/ai-research-notebook/tree/main/papers/ai-prefix" aria-label="When to restart a reasoning prefix: project and reproduction files">Project &amp; code ↗</a></div>
+            <p>A verifier returns the first candidate it accepts, including an incorrect one. Two models can agree on every outcome of two trials yet give opposite rankings for three independent prefixes versus three continuations from one prefix. The paper also gives sharp bounds for any fixed ordering of the attempts.</p>
+            <div class="paper-links"><a href="https://github.com/0x4649584d45/ai-research-notebook/blob/main/papers/ai-prefix/manuscript.pdf" aria-label="When to restart a reasoning prefix: manuscript PDF">Manuscript <small>PDF</small></a><a href="https://github.com/0x4649584d45/ai-research-notebook/tree/main/papers/ai-prefix" aria-label="When to restart a reasoning prefix: project and reproduction files">Project &amp; code</a></div>
           </article>
         </section>
         <section class="collection" id="economics" aria-labelledby="economics-title">
@@ -84,13 +84,13 @@
             <p class="field">Mechanism design</p>
             <h3 id="econ-trade-title">How the choice of proposer changes trade gains</h3>
             <p>A coin selects the buyer or seller to make an offer. When their independent values and costs each have at most two possible levels, a fair coin guarantees two thirds of the gains from efficient trade. If the seller proposes with probability two thirds, the guarantee falls to about 64.51%. The paper determines the curve for every bias.</p>
-            <div class="paper-links"><a href="https://github.com/0x4649584d45/ai-research-notebook/blob/main/papers/econ-trade/manuscript.pdf" aria-label="How the choice of proposer changes trade gains: manuscript PDF">Manuscript <small>PDF</small></a><a href="https://github.com/0x4649584d45/ai-research-notebook/tree/main/papers/econ-trade" aria-label="How the choice of proposer changes trade gains: project and reproduction files">Project &amp; code ↗</a></div>
+            <div class="paper-links"><a href="https://github.com/0x4649584d45/ai-research-notebook/blob/main/papers/econ-trade/manuscript.pdf" aria-label="How the choice of proposer changes trade gains: manuscript PDF">Manuscript <small>PDF</small></a><a href="https://github.com/0x4649584d45/ai-research-notebook/tree/main/papers/econ-trade" aria-label="How the choice of proposer changes trade gains: project and reproduction files">Project &amp; code</a></div>
           </article>
           <article id="econ-fair" aria-labelledby="econ-fair-title">
             <p class="field">Fair division</p>
             <h3 id="econ-fair-title">Sharing goods that cannot go together</h3>
             <p>Three people value a set of goods differently. Each good conflicts with at most two others. Through nine goods, there is always a way to assign everything so that removing one good from an envied bundle eliminates the envy. The verifier covers all nonnegative additive valuations; a separate program constructs an allocation.</p>
-            <div class="paper-links"><a href="https://github.com/0x4649584d45/ai-research-notebook/blob/main/papers/econ-fair/manuscript.pdf" aria-label="Sharing goods that cannot go together: manuscript PDF">Manuscript <small>PDF</small></a><a href="https://github.com/0x4649584d45/ai-research-notebook/tree/main/papers/econ-fair" aria-label="Sharing goods that cannot go together: project and reproduction files">Project &amp; code ↗</a></div>
+            <div class="paper-links"><a href="https://github.com/0x4649584d45/ai-research-notebook/blob/main/papers/econ-fair/manuscript.pdf" aria-label="Sharing goods that cannot go together: manuscript PDF">Manuscript <small>PDF</small></a><a href="https://github.com/0x4649584d45/ai-research-notebook/tree/main/papers/econ-fair" aria-label="Sharing goods that cannot go together: project and reproduction files">Project &amp; code</a></div>
           </article>
         </section>
       </div>
